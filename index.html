@@ -1,0 +1,2086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEART website mockup</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* VOICE: warm, plain, honest. A new NGO speaking like a neighbour, not an agency.
+   IDEA: an open door with a path to the light: "a chance", not a handout.
+   PICTURE: flat sunrise doorway illustration on the home page; progress bars on every need.
+   COLOUR and TYPE: blue and green brand (green = growth, blue = trust), a green-to-blue gradient for key areas,
+   marigold only as a small warm accent, plus one colour per
+   program: sky blue (education), plum (skills), coral (family), rose (health). Ivory background. Atkinson Hyperlegible.
+   LAYOUT: one calm column on phones, two columns from 900px, one action per section. */
+
+/* ---------- Tokens (light and dark) ---------- */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f5faf8,#0f1a20);
+  --paper:light-dark(#ffffff,#15232b);
+  --ink:light-dark(#1a2233,#e8ecf4);
+  --muted:light-dark(#4b5567,#aab4c6);
+  --navy:light-dark(#0c3550,#d6ecf7);       /* headings: deep ocean blue */
+  --navy-bg:#0c3550;
+  --teal:light-dark(#0a6fa8,#6cc4f0);        /* links and outline buttons: blue */
+  --teal-btn:#0a7a52;                        /* main buttons: green */
+  --teal-soft:light-dark(#e2f3ec,#14352b);
+  --blue:#0a6fa8;
+  --green:#0a7a52;
+  --grad:linear-gradient(120deg,#0a7a52,#0a6fa8);   /* brand gradient: green to blue */
+  --gold:#f4a51c;                            /* small warm accents only (the sun) */
+  /* One colour per program, plus a soft tint of each for backgrounds */
+  --c-edu:#1f6fb2;   --t-edu:light-dark(#e3f0fb,#16283a);
+  --c-skill:#7a3e9d; --t-skill:light-dark(#f1e6f8,#2a1d33);
+  --c-fam:#c4501b;   --t-fam:light-dark(#fde9dd,#35231a);
+  --c-health:#b8285a;--t-health:light-dark(#fbe4ec,#35192a);
+  --c-women:#0a7a52; --t-women:light-dark(#e2f4ec,#16302a);
+  --gold-soft:light-dark(#fdf3dc,#3a2f14);
+  --line:light-dark(#d9e6e1,#2a3d47);
+  --danger:light-dark(#a12a2a,#ff9b9b);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--navy);line-height:1.12;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(26px,3.6vw,38px)}
+h3{font-size:20px}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:3px}
+img,svg{max-width:100%;display:block}
+.wrap{width:min(100% - 32px,1180px);margin-inline:auto}
+.band{padding:clamp(48px,7vw,96px) 0}
+.eyebrow{display:block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.intro{font-size:18px;color:var(--muted);max-width:60ch;margin-bottom:28px}
+
+.alt{background:var(--paper);border-block:1px solid var(--line)}
+.muted{color:var(--muted)}
+.small{font-size:15px}
+.grid{display:grid;gap:20px}
+@media(min-width:700px){.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.split{display:grid;gap:32px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1.1fr .9fr}}
+
+/* ---------- Preview bar (mockup only, not part of the real site) ---------- */
+.preview{position:fixed;left:12px;bottom:12px;z-index:30;font-size:14px;color:#dfe6f3}
+.preview summary{list-style:none;cursor:pointer;background:#26272b;border-radius:99px;padding:8px 14px;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.preview summary::-webkit-details-marker{display:none}
+.preview .wrap{width:auto;display:grid;gap:8px;background:#26272b;padding:12px 14px;border-radius:12px;margin-bottom:8px;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.preview[open]{display:flex;flex-direction:column-reverse}
+.preview select{font:inherit;font-size:16px;padding:4px 8px;border-radius:6px}
+.preview a{color:#f6d27c}
+.preview label{color:#dfe6f3;font-weight:400}
+.preview select{width:auto;min-height:0}
+
+/* ---------- Header ---------- */
+header.site{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy)}
+.logo svg{width:48px;height:48px;flex:none}
+.logo .wm{display:flex;flex-direction:column;line-height:1}
+.logo b{font-size:25px;letter-spacing:.03em}
+.logo small{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--teal);padding-top:5px}
+
+/* ---------- Top strip and social links ---------- */
+.strip{background:var(--grad);color:#fff;font-size:14px}
+.strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px}
+.strip a{color:#fff}
+.fsocial{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:28px;padding:16px 20px;border-radius:14px;background:rgba(255,255,255,.08)}
+.fsocial .small{color:#c9dbe6}
+.social{display:flex;gap:4px;align-items:center;list-style:none;margin:0;padding:0}
+.social a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:inherit}
+.social a:hover{background:rgba(255,255,255,.2)}
+.social svg{width:19px;height:19px}
+footer .social a{width:44px;height:44px;background:rgba(255,255,255,.08)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d1d1d;color:#fff;padding:10px 16px;border-radius:8px;z-index:20;font-size:15px}
+nav.main ul{list-style:none;display:flex;flex-wrap:wrap;gap:2px;margin:0;padding:0}
+nav.main a{display:block;padding:10px 9px;text-decoration:none;color:var(--navy);font-weight:700;border-radius:6px}
+nav.main a:hover{background:var(--teal-soft)}
+nav.main a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--teal)}
+.hright{display:flex;gap:10px;align-items:center}
+.btn.menu{display:none}
+@media(min-width:900px){nav.main{order:1;margin-left:auto}.hright{order:2}}
+/* On phones the need's title and progress come first, then its video. */
+@media(max-width:899px){.vid-col{order:2}}
+@media(max-width:479px){.dn-long{display:none}.logo svg{width:40px;height:40px}.logo b{font-size:21px}.logo small{font-size:9.5px}.logo{gap:7px}.hrow{gap:8px}}
+/* Small phones: Volunteer moves from the header into the menu */
+@media(max-width:599px){#vol-btn{display:none}}
+@media(min-width:600px){.navvol{display:none}}
+@media(max-width:899px){
+  .btn.menu{display:inline-flex}
+  .hright .btn{padding:8px 14px;min-height:44px}
+  nav.main{flex-basis:100%;display:none}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column}
+  nav.main a{border-top:1px solid var(--line);border-radius:0;padding:13px 4px}
+}
+
+/* ---------- Buttons, chips, pills ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:8px;border:2px solid var(--teal-btn);background:var(--teal-btn);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.q{background:transparent;color:var(--teal)}
+.btn.gold{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(10,111,168,.25)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-width:72px;min-height:46px;border:2px solid var(--navy);border-radius:8px;background:var(--paper);color:var(--navy);font:inherit;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--navy-bg);color:#fff;border-color:var(--navy-bg)}
+/* Small rounded choices on the donate page (less crowded than big boxes) */
+.chips.sm .chip{min-width:0;min-height:40px;padding:0 14px;border-radius:99px;border-width:1.5px;font-size:15px}
+.hint{margin:0;font-size:15px;color:var(--muted)}
+/* Donate form: a thin line between each step, so the page reads in clear blocks */
+#give > fieldset, #give > .step{border-top:1px solid var(--line);padding-top:18px}
+#give legend{font-size:18px;float:left;width:100%;padding:0;margin-bottom:4px}   /* float keeps the heading below the line */
+#give legend + *{clear:both}
+/* Thursday & Friday box: one verse */
+.weekly .ayah{margin:0;font-size:18px;line-height:1.5;color:var(--navy)}
+/* "Other" amount box sits in the same row as the amount buttons */
+.chips .other{display:inline-flex;align-items:center;gap:4px;border:2px solid var(--navy);border-radius:8px;padding:0 8px;background:var(--paper);font-weight:700;color:var(--navy)}
+.chips .other input{width:92px;border:0;min-height:42px;font:inherit;background:transparent;color:inherit}
+/* Short highlight on the giving form after a Thursday/Friday button is tapped */
+#give{scroll-margin-top:90px;border-radius:12px}
+#give.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--green)}100%{box-shadow:0 0 0 4px transparent}}
+/* Provider buttons (look like the real PayPal / Venmo / wallet buttons) */
+.btn.pp{background:#ffc439;border-color:#ffc439;color:#003087}
+.btn.venmo{background:#008cff;border-color:#008cff}
+.btn.wallet{background:#000;border-color:#000}
+.pill{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:1px 10px;border:1px solid}
+.p-plan{background:var(--gold-soft);border-color:#c98d12;color:light-dark(#5b3d00,#f6d27c)}
+.p-live{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
+.p-done{background:var(--teal-btn);border-color:var(--teal-btn);color:#fff}
+.p-future{border-style:dashed;color:var(--muted)}
+.p-zakat{background:var(--paper);border-color:var(--navy);color:var(--navy)}
+
+/* ---------- Cards and notices ---------- */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0}
+a.card{text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--teal)}
+.note{background:var(--gold-soft);border-left:5px solid var(--gold);padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 16px}
+.ok{background:var(--teal-soft);border-left:5px solid var(--teal);padding:12px 16px;border-radius:0 8px 8px 0}
+.sample{display:inline-block;font-size:13px;font-weight:700;color:var(--muted);border:1px dashed var(--muted);border-radius:4px;padding:0 6px}
+.ph{border:2px dashed var(--muted);border-radius:12px;padding:18px;color:var(--muted)}
+
+/* ---------- Video poster (click to load) ---------- */
+.video{position:relative;border-radius:14px;overflow:hidden;background:#1d2d4d;color:#fff;aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:16px}
+.video.v{aspect-ratio:9/16;max-height:440px}
+.video button{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:#fff;font:inherit;cursor:pointer}
+.play{display:block;width:64px;height:64px;border-radius:50%;background:#fff;position:relative}
+.play::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-block:12px solid transparent;border-left:19px solid #0c3550;transform:translateX(3px)}
+.video .scene{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.video::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.55))}
+.video button,.video .vlabel{position:relative;z-index:1}
+.vlabel{text-shadow:0 1px 3px rgba(0,0,0,.7);font-weight:700;align-self:end}
+.video button{align-self:stretch;justify-content:flex-end;width:100%;height:100%;padding:0 0 18px}
+.vtag{position:absolute;z-index:1;top:10px;left:10px;font-size:12px;font-weight:700;background:rgba(255,255,255,.92);color:#1d1d1d;border-radius:4px;padding:1px 7px}
+.cc{position:absolute;z-index:1;background:rgba(0,0,0,.35);top:10px;right:10px;font-size:12px;font-weight:700;border:1px solid #fff;border-radius:4px;padding:0 5px}
+
+/* ---------- Program colours and icons ---------- */
+.ico{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:16px;background:var(--t);color:var(--c)}
+.prog{border-top:6px solid var(--c)}
+.prog h3{color:var(--c)}
+.prog .scene{border-radius:8px;aspect-ratio:16/9;width:100%;height:auto;object-fit:cover}
+.illus{position:relative;border-radius:24px;overflow:hidden}
+.illus::after{content:"Illustration";position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:700;background:rgba(255,255,255,.92);color:#1d1d1d;border-radius:4px;padding:1px 7px}
+
+/* ---------- Approach: seven steps ---------- */
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:f}
+@media(min-width:700px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.flow li{counter-increment:f;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;position:relative}
+.flow li::before{content:counter(f);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#fff;font-weight:700;margin-bottom:8px;background:var(--fc)}
+.flow li:nth-child(odd){--fc:var(--green)}.flow li:nth-child(even){--fc:var(--blue)}
+.flow h3{font-size:18px;margin:0 0 4px}
+.flow p{margin:0;font-size:15px}
+.promise{display:grid;gap:10px;list-style:none;padding:0;margin:0}
+.promise li{padding-left:30px;position:relative}
+.promise li::before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--teal-btn);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+
+/* ---------- Journey timeline ---------- */
+.journey{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.journey li{display:grid;grid-template-columns:28px 1fr;gap:14px;align-content:start;padding-bottom:20px;position:relative}
+.journey li::before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--line)}
+.journey li:last-child::before{display:none}
+.dot{width:28px;height:28px;border-radius:50%;border:3px solid var(--muted);background:var(--paper)}
+.dot.done{background:var(--teal-btn);border-color:var(--teal-btn)}
+.dot.next{border-color:var(--gold);background:var(--gold-soft)}
+.journey h3{font-size:18px;margin:2px 0 2px}
+.journey p{margin:0;font-size:15px}
+@media(min-width:1000px){
+  .journey{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+  .journey li{grid-template-columns:1fr;gap:8px}
+  .journey li::before{left:28px;right:-16px;top:13px;bottom:auto;width:auto;height:2px}
+}
+
+/* ---------- Hero ---------- */
+.hero{padding:clamp(32px,5vw,64px) 0 clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(36px,5.6vw,60px);letter-spacing:-.01em}
+.hero .video{aspect-ratio:4/5;max-height:560px;border-radius:24px;box-shadow:0 18px 40px rgba(12,53,80,.18)}
+/* Home banner: four program pictures */
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.mosaic a{position:relative;display:block;aspect-ratio:16/11;border-radius:16px;overflow:hidden;box-shadow:0 10px 24px rgba(12,53,80,.14)}
+.mosaic .scene{width:100%;height:100%;max-width:none;display:block;transition:transform .3s}
+.mosaic a:hover .scene{transform:scale(1.04)}
+.mosaic span{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.94);color:var(--navy);font-weight:700;font-size:14px;padding:3px 10px;border-radius:99px}
+.trustrow{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:22px 0 0;font-size:15px;font-weight:700;color:var(--navy)}
+.trustrow li::before{content:"✓ ";color:var(--green)}
+
+/* ---------- Stories reel: swipe on phones, scroll on desktop ---------- */
+.reel{display:grid;grid-auto-flow:column;grid-auto-columns:min(72%,260px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
+.reel > *{scroll-snap-align:start}
+.story{all:unset;cursor:pointer;display:block;position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;color:#fff;box-shadow:0 8px 22px rgba(12,53,80,.15);transition:transform .2s}
+.story:hover{transform:translateY(-4px)}
+.story:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.story .scene{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.story::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.7))}
+.story .in{position:absolute;inset:auto 14px 14px;z-index:1;display:grid;gap:6px}
+.story .in b{font-size:18px;line-height:1.2}
+.story .play{width:46px;height:46px}
+.story .play::after{border-block-width:9px;border-left-width:14px}
+
+/* ---------- Testimonials ---------- */
+.tcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:12px}
+.tcard q{font-size:19px;line-height:1.45;color:var(--navy);quotes:"“" "”"}
+.tcard .who{display:flex;gap:10px;align-items:center;font-size:15px}
+.tcard .av{width:40px;height:40px;border-radius:50%;background:var(--teal-soft);display:grid;place-items:center;font-weight:700;color:var(--green)}
+
+/* ---------- Pop-up player and image viewer ---------- */
+dialog.modal{border:0;padding:0;border-radius:20px;width:min(94vw,880px);max-height:92vh;background:var(--paper);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+dialog.modal::backdrop{background:rgba(8,25,38,.72);backdrop-filter:blur(3px)}
+.mgrid{display:grid}
+@media(min-width:760px){.mgrid{grid-template-columns:minmax(0,360px) 1fr}}
+.mmedia{position:relative;aspect-ratio:9/16;max-height:80vh;background:#0c3550;color:#fff;display:grid;place-items:center}
+.mmedia .scene{position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:.55}
+.mmedia p{position:relative;z-index:1;font-weight:700;text-align:center;padding:16px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.mbody{padding:24px;display:grid;gap:12px;align-content:start;overflow:auto}
+.mclose{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:#0c3550;font-size:24px;line-height:1;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){dialog.modal[open]{animation:pop .22s ease-out}@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}}
+
+/* ---------- Gallery ---------- */
+.gallery{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:800px){.gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.gallery button{all:unset;cursor:pointer;border-radius:14px;overflow:hidden;aspect-ratio:1;position:relative}
+.gallery button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.gallery .scene{width:100%;height:100%;max-width:none;transition:transform .3s}
+.gallery button:hover .scene{transform:scale(1.05)}
+
+/* ---------- Closing call to action ---------- */
+.cta{background:var(--navy-bg);color:#fff;border-radius:24px;padding:clamp(28px,5vw,56px);display:grid;gap:16px;text-align:center;justify-items:center}
+.cta h2{color:#fff;margin:0}
+.cta a{color:#fff}.cta .btn.q{color:#fff;border-color:#fff}.cta p{color:#dbe9f2;margin:0}
+
+/* ---------- Verse on the Join page ---------- */
+.verse{margin:8px 0 20px;padding:14px 20px;border-left:4px solid var(--green);background:var(--teal-soft);border-radius:0 12px 12px 0}
+.verse p{margin:0;font-size:20px;font-weight:700;color:var(--navy)}
+.verse cite{font-style:normal;font-size:14px;color:var(--muted)}
+
+/* ---------- Split a gift ---------- */
+.splitrow{display:grid;grid-template-columns:1fr 110px 40px;gap:8px;align-items:center}
+.dollar{display:flex;align-items:center;gap:4px;font-weight:700}
+.dollar input{min-width:0}
+@media(max-width:599px){.splitrow{grid-template-columns:1fr 40px;padding-bottom:10px;border-bottom:1px solid var(--line)}.splitrow select{grid-column:1/-1}}
+.rm{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--paper);color:var(--navy);font-size:20px;cursor:pointer}
+.rm:disabled{opacity:.35;cursor:not-allowed}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- Share a need ---------- */
+.pwrap{position:relative}
+.shareicon{position:absolute;z-index:2;right:10px;top:10px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border:0;border-radius:99px;background:rgba(255,255,255,.95);color:#0c3550;font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.shareicon:hover{background:#fff}
+.pwrap .cc{right:auto;left:10px;top:42px}
+.needc h3 a.plain{color:inherit;text-decoration:none}
+.needc h3 a.plain:hover{text-decoration:underline}
+.needc:hover{border-color:var(--teal)}
+.sharerow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-width:420px}
+.sr:focus:not(:focus-visible){background:none}
+.vid-col .pwrap,.vid-col .video.v{width:min(100%,248px)}
+.strip .small{white-space:nowrap}
+@media(max-width:399px){.strip .social a{width:30px}}
+.sr{display:grid;justify-items:center;gap:4px;min-width:0;padding:8px 6px;border:0;background:none;color:var(--navy);font:inherit;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;border-radius:12px}
+.sr svg{width:46px;height:46px;padding:12px;border-radius:50%;background:var(--teal-soft);box-sizing:border-box}
+.sr.wa svg{background:#1f8f4e;color:#fff}
+.sr.ig svg{background:linear-gradient(45deg,#d9631c,#c2185b,#7b2ca0);color:#fff}
+.sr.fb svg{background:#1b5fc1;color:#fff}
+.sr:hover{background:var(--teal-soft)}
+dialog.modal.small{width:min(94vw,460px)}
+dialog.modal.small .mgrid{grid-template-columns:1fr}
+.sheetneed{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
+.sheetneed .scene{width:96px;height:96px;border-radius:12px;max-width:none}
+@media(max-width:599px){dialog.modal.small{margin:auto auto 0;width:100%;max-width:none;border-radius:20px 20px 0 0}}
+.sharebox{margin-top:24px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--paper);display:grid;gap:12px}
+.sharemsg{margin:0;padding:12px 14px;border-radius:10px;background:var(--teal-soft);font-size:15px}
+.storycard{background:#0c3550}
+.storycard .scene{opacity:.9}
+.sc-in{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:22px;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(8,30,45,.88));color:#fff;text-align:left}
+.sc-logo{position:absolute;top:18px;left:18px;font-weight:700;font-size:14px;background:rgba(255,255,255,.92);color:#0c3550;border-radius:99px;padding:3px 12px}
+.sc-tag{align-self:flex-start;background:var(--gold);color:#1d1d1d;font-weight:700;border-radius:99px;padding:2px 12px}
+.sc-title{font-size:24px;line-height:1.15}
+.sc-in .bar{background:rgba(255,255,255,.3)}
+.sc-link{font-size:14px;opacity:.9}
+
+/* ---------- Quote band ---------- */
+.quote{background:var(--grad);color:#fff;text-align:center}
+.quote blockquote{margin:0}
+.quote blockquote p{font-size:clamp(26px,4vw,40px);font-weight:700;margin:0 auto;max-width:none;line-height:1.2}
+.quote cite{display:block;font-style:normal;padding-top:10px;color:#e2f3ec;font-size:16px}
+.quote .small{color:#e8f4f8}
+
+/* ---------- Card payment box (test display only) ---------- */
+.paybox{border:2px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;background:var(--paper)}
+.paybox .fake{font:inherit;font-size:16px;width:100%;min-height:46px;padding:10px 12px;border:2px solid #b9c7cf;border-radius:8px;background:light-dark(#f4f8fa,#1b2a33);color:var(--muted)}
+.paybox .two{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.lock{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+
+/* ---------- Home give box ---------- */
+.givebox{background:linear-gradient(135deg,#e6f5ee,#e3f0fa);border:2px solid #8cc9b4;border-radius:18px;padding:clamp(18px,3vw,30px);display:grid;gap:24px}
+.givebox .gcol{display:grid;gap:14px;align-content:start}
+@media(min-width:900px){.givebox{grid-template-columns:1.2fr 1fr}.givebox .side{border-left:1px solid #a9d3c6;padding-left:24px}}
+@media(prefers-color-scheme:dark){.givebox{background:var(--paper)}}
+.givebox h2{margin:0}
+
+/* ---------- Progress bar ---------- */
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.money{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:15px}
+.money b{white-space:nowrap}
+
+/* ---------- Forms ---------- */
+form{display:grid;gap:16px;max-width:620px}
+label,legend{font-weight:700;color:var(--navy)}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+input[type=text],input[type=email],input[type=number],input[type=tel],select,textarea{font:inherit;font-size:16px;width:100%;min-height:46px;padding:10px 12px;border:2px solid #7a8396;border-radius:8px;background:var(--paper);color:var(--ink)}
+textarea{min-height:110px}
+.field{display:grid;gap:6px}
+.err{color:var(--danger);font-weight:700;font-size:15px}
+.opt{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--ink);padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--paper);cursor:pointer}
+.opt:has(input:checked){border-color:var(--navy)}
+.opt:has(input:disabled){opacity:.5;cursor:not-allowed}
+.opt input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--teal-btn)}
+.status{padding:12px 16px;border-radius:8px;border:2px solid var(--teal)}
+.status:empty{display:none}
+
+/* ---------- Tables ---------- */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--navy-bg);color:#fff;text-align:left;padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+td.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+
+/* ---------- Tabs (staff portal) ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tabs button{font:inherit;font-weight:700;min-height:44px;padding:8px 14px;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--navy);cursor:pointer}
+.tabs button[aria-selected=true]{border-color:var(--navy);background:var(--navy-bg);color:#fff}
+
+/* ---------- Footer ---------- */
+[hidden]{display:none!important}
+footer{background:linear-gradient(160deg,#08324a,#0b4a3a);color:#dfe5f0;padding:44px 0 20px;margin-top:0}
+footer a{color:#fff}
+footer h3{color:#fff;font-size:17px}
+footer form{max-width:none}
+footer label{color:#fff}
+footer .sample{color:#c9d3e6;border-color:#8a9abb}
+footer .ph{color:#c9d3e6;border-color:#8a9abb}
+footer input{border-color:#5b6b8c}
+.fgrid{display:grid;gap:28px}
+@media(min-width:800px){.fgrid{grid-template-columns:1.2fr 1fr 1fr}}
+.flinks{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.fbase{max-width:none;border-top:1px solid #2f6a6a;margin-top:28px;padding-top:14px;font-size:14px;color:#b9c3d6}
+
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .6s ease}}
+</style>
+</head>
+<body>
+
+<!-- Mockup-only control: shows how the site looks at each release. Not in the real build. -->
+<details class="preview">
+  <summary>Preview options</summary>
+  <div class="wrap">
+    <strong>Website preview, sample content</strong>
+    <label for="rel">Show the site as at</label>
+    <select id="rel">
+      <option value="1">R1 · Introduce HEART</option>
+      <option value="2">R2 · Show activity</option>
+      <option value="3">R3 · Accept donations</option>
+      <option value="4">R4 · Programs open</option>
+      <option value="5" selected>R5 · Everything</option>
+    </select>
+    <a href="#staff">Staff portal (demo)</a>
+  </div>
+</details>
+
+<!-- Slim top strip: contact and social links -->
+<div class="strip">
+  <div class="wrap">
+    <span class="small"><a href="#contact">Contact us</a><span id="help-link"> · <a href="#help">Need help?</a></span></span>
+    <ul class="social" aria-label="HEART on social media">
+      <li><a href="#" data-soon="Facebook" aria-label="Facebook (coming soon)" title="Facebook: coming soon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.7-.6z"/></svg></a></li>
+      <li><a href="#" data-soon="Instagram" aria-label="Instagram (coming soon)" title="Instagram: coming soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+      <li><a href="#" data-soon="TikTok" aria-label="TikTok (coming soon)" title="TikTok: coming soon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 3h3a5 5 0 0 0 4 4v3a8 8 0 0 1-4-1.2V15a6 6 0 1 1-6-6v3.2a2.8 2.8 0 1 0 3 2.8z"/></svg></a></li>
+      <li><a href="#" data-soon="YouTube" aria-label="YouTube (coming soon)" title="YouTube: coming soon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2c-.2-1.6-1-2.6-2.6-2.8C16.8 5 12 5 12 5s-4.8 0-7.4.4C3 5.6 2.2 6.6 2 8.2 1.8 9.4 1.8 12 1.8 12s0 2.6.2 3.8c.2 1.6 1 2.6 2.6 2.8C7.2 19 12 19 12 19s4.8 0 7.4-.4c1.6-.2 2.4-1.2 2.6-2.8.2-1.2.2-3.8.2-3.8s0-2.6-.2-3.8zM10 15V9l5 3z"/></svg></a></li>
+      <li><a href="#" data-soon="WhatsApp" aria-label="WhatsApp (coming soon)" title="WhatsApp: coming soon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z"/></svg></a></li>
+    </ul>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap hrow">
+    <a class="logo" href="#home" aria-label="H.E.A.R.T. United Foundation, home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58C14 46 4 35 4 21A14 14 0 0 1 32 15Z" fill="#0b7357"/><path d="M32 58C50 46 60 35 60 21A14 14 0 0 0 32 15Z" fill="#1f6fb2"/><circle cx="32" cy="32" r="9" fill="#f4a51c"/><path d="M29 57 32 38 35 57Z" fill="#fff"/><circle cx="17" cy="23" r="3" fill="#fff" opacity=".85"/><circle cx="47" cy="23" r="3" fill="#fff" opacity=".85"/></svg><span class="wm"><b>H.E.A.R.T.</b><small>UNITED FOUNDATION</small></span></a>
+    <div class="hright">
+      <a id="vol-btn" class="btn q" href="#volunteer">Join HEART</a>
+      <a id="donate-btn" class="btn gold" href="#donate">Donate<span class="dn-long">&nbsp;now</span></a>
+      <button class="btn q menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+    <nav class="main" id="nav" aria-label="Main"><ul id="navlist"></ul></nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<!-- One pop-up for every video, story and gallery image. Filled by openModal(). -->
+<dialog class="modal" id="modal" aria-labelledby="m-title">
+  <button class="mclose" type="button" data-close aria-label="Close">×</button>
+  <div class="mgrid" id="m-content"></div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h3>Get updates by email</h3>
+        <p class="small">Real progress, a few times a year. No spam.</p>
+        <form data-form="newsletter" novalidate>
+          <div class="field"><label for="nl-email">Email address</label><input id="nl-email" name="email" type="email" autocomplete="email" required></div>
+          <label class="opt" style="background:transparent;border-color:#2f5a4f;color:#fff"><input type="checkbox" name="consent" required> Yes, send me HEART updates. I can unsubscribe any time.</label>
+          <button class="btn" type="submit">Subscribe</button>
+          <p class="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div>
+        <h3>H.E.A.R.T. United Foundation</h3>
+        <p class="small">Humanitarian Efforts for Assistance, Relief and Transformation.<br>A Texas nonprofit in formation. Not yet tax-exempt.</p>
+        <p class="small">Email: <span class="sample">info@heartuf.org (to confirm)</span></p>
+
+      </div>
+      <div>
+        <h3>Links</h3>
+        <ul class="flinks" id="footlinks"></ul>
+      </div>
+    </div>
+    <div class="fsocial">
+      <b>Follow HEART</b>
+      <ul class="social" aria-label="HEART on social media (footer)">
+      <li><a href="#" data-soon="Facebook" aria-label="Facebook (coming soon)" title="Facebook: coming soon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.7-.6z"/></svg></a></li>
+      <li><a href="#" data-soon="Instagram" aria-label="Instagram (coming soon)" title="Instagram: coming soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+      <li><a href="#" data-soon="TikTok" aria-label="TikTok (coming soon)" title="TikTok: coming soon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 3h3a5 5 0 0 0 4 4v3a8 8 0 0 1-4-1.2V15a6 6 0 1 1-6-6v3.2a2.8 2.8 0 1 0 3 2.8z"/></svg></a></li>
+      <li><a href="#" data-soon="YouTube" aria-label="YouTube (coming soon)" title="YouTube: coming soon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2c-.2-1.6-1-2.6-2.6-2.8C16.8 5 12 5 12 5s-4.8 0-7.4.4C3 5.6 2.2 6.6 2 8.2 1.8 9.4 1.8 12 1.8 12s0 2.6.2 3.8c.2 1.6 1 2.6 2.6 2.8C7.2 19 12 19 12 19s4.8 0 7.4-.4c1.6-.2 2.4-1.2 2.6-2.8.2-1.2.2-3.8.2-3.8s0-2.6-.2-3.8zM10 15V9l5 3z"/></svg></a></li>
+      <li><a href="#" data-soon="WhatsApp" aria-label="WhatsApp (coming soon)" title="WhatsApp: coming soon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z"/></svg></a></li>
+    </ul>
+      <span class="small">Links go live once HEART’s own accounts are set up.</span>
+    </div>
+    <p class="fbase">© 2026 H.E.A.R.T. United Foundation, a Texas nonprofit corporation (formation pending). EIN: pending. HEART has not yet been recognized by the IRS as a 501(c)(3) organization; gifts are not currently tax-deductible. <a href="#legal">Legal & disclosures</a><br>Website preview with sample content. Needs and figures shown are examples, not real people.</p>
+  </div>
+</footer>
+
+<script>
+{
+/* =====================================================================
+   DATA
+   Everything the pages show lives here, so content is easy to change.
+   rel = the release (R1–R5) in which a page becomes public.
+   ===================================================================== */
+
+// Pages: hash name, menu label, release, and whether it is in the main menu.
+const PAGES = {
+  'home':            { title: 'Home', rel: 1 },
+  'our-work':        { title: 'Our Work', rel: 1, menu: 1 },
+  'needs':           { title: 'Fund a Need', rel: 3, menu: 2 },
+  'updates':         { title: 'Stories & Updates', rel: 2, menu: 3 },
+  'about':           { title: 'About HEART', rel: 1, menu: 4 },
+  'get-involved':    { title: 'Get Involved', rel: 1, menu: 5 },
+  'team':            { title: 'Our Team', rel: 1 },
+  'trust':           { title: 'Trust & Transparency', rel: 2 },
+  'update-sample':   { title: 'Update', rel: 2 },
+  'media':           { title: 'Videos & Gallery', rel: 2 },
+  'partners':        { title: 'NGO Partners', rel: 2 },
+  'sponsor':         { title: 'Sponsor & Corporate', rel: 2 },
+  'contact':         { title: 'Contact', rel: 1 },
+  'volunteer':       { title: 'Join HEART', rel: 1 },
+  'donate':          { title: 'Donate', rel: 3 },
+  'thank-you':       { title: 'Thank you', rel: 3 },
+  'manage':          { title: 'Manage monthly gift', rel: 3 },
+  'campaign':        { title: 'Campaign', rel: 3 },
+  'help':            { title: 'Request support', rel: 4 },
+  'privacy':         { title: 'Privacy', rel: 1 },
+  'terms':           { title: 'Terms & Conditions', rel: 1 },
+  'accessibility':   { title: 'Accessibility', rel: 1 },
+  'safeguarding':    { title: 'Safeguarding', rel: 2 },
+  'donation-terms':  { title: 'Donation & Refund Terms', rel: 3 },
+  'legal':           { title: 'Legal & Disclosures', rel: 1 },
+  'staff':           { title: 'Staff portal', rel: 0 },   // never public
+};
+
+// The programs, written for US donors: who we serve, what a gift funds, how we measure progress.
+// status is one of STATUS below. It stays 'planned' until the founders confirm a program is running,
+// and every badge on the site (home, Our work, program pages) reads it from here.
+const STATUS = {
+  active:  ['Active', 'p-live', 'Running today, with people being helped.'],
+  pilot:   ['Pilot in preparation', 'p-live', 'A small first group is being set up.'],
+  planned: ['Planned', 'p-plan', 'Designed and ready, not yet running.'],
+  future:  ['Future vision', 'p-future', 'An idea for later, once the core programs are running.'],
+};
+const statusPill = k => `<span class="pill ${STATUS[k][1]}" style="align-self:flex-start">${STATUS[k][0]}</span>`;
+// Status stays "Planned" until the founders confirm a program is running.
+const PROGRAMS = [
+  { id: 'education', status: 'planned', title: 'Education & Career Readiness', icon: 'book', color: 'edu',
+    line: 'Helping students stay in school, finish strong and step into a career.',
+    who: 'Students and young adults who may drop out because of cost, family pressure or lack of guidance.',
+    includes: ['Tuition, school fees, books and laptops', 'Tutoring and one-on-one mentoring', 'College and career counseling with professionals in the field', 'Job readiness: resumes, interviews and first-job placement support'],
+    measures: ['Students who stay enrolled each term', 'Courses, grades and certificates completed', 'Graduates who start work or further study'],
+    cannot: 'We can’t promise admission, a scholarship or a job. We promise guidance, support and honest follow-up.' },
+  { id: 'skills', status: 'planned', title: 'Job Skills & Economic Opportunity', icon: 'tool', color: 'skill',
+    line: 'Job training and small-business support that lead to steady income.',
+    who: 'Adults ready to learn a trade or start a small business.',
+    includes: ['Certified trade training, such as HVAC, plumbing and electrical', 'Small-business coaching and mentoring', 'Interest-free microloans for tools and equipment'],
+    measures: ['Training completed and certificates earned', 'People earning a steady income after 6 and 12 months', 'Loans repaid, which fund the next borrower'],
+    cannot: 'We can’t guarantee work or income. We only recommend training paths we have checked.' },
+  { id: 'family', status: 'planned', title: 'Family Stability & Basic Needs', icon: 'home', color: 'fam',
+    line: 'Steady support for families going through a hard season.',
+    who: 'Widows, orphans, seniors and low-income households facing hardship.',
+    includes: ['Monthly groceries and household essentials', 'School and living costs for orphaned children', 'Help getting out of high-interest debt', 'Ongoing check-ins, with safeguarding'],
+    measures: ['Families with food and essentials every month', 'Children who stay in school', 'Families who become debt-free'],
+    cannot: 'We can’t meet every need, and we never make help depend on sharing someone’s story.' },
+  { id: 'health', status: 'planned', title: 'Health Access & Disability Support', icon: 'heart', color: 'health',
+    line: 'Getting people to the care they need, and helping them keep it.',
+    who: 'People who can’t afford treatment, medical tests or assistive devices, including hearing and disability support.',
+    includes: ['Treatment costs and diagnostic tests', 'Hearing aids, batteries and repairs', 'Wheelchairs and disability access support', 'Follow-up care after treatment'],
+    measures: ['Treatments and tests completed', 'Devices delivered and still in use after 6 months', 'Patients who complete follow-up care'],
+    cannot: 'We don’t diagnose or give medical advice. Payments go straight to the clinic or supplier.' },
+  { id: 'women', status: 'planned', title: 'Women’s Skills & Livelihoods', icon: 'spool', color: 'women',
+    line: 'Training, tools and a first customer, so women can earn with dignity, from home or close to it.',
+    who: 'Widows, women who support their family alone, young women from poor homes and homemakers in India who want to earn their own income.',
+    includes: [
+      'Short, hands-on courses in skills with local demand: mehndi (henna) design, tailoring and embroidery, beauty work, home food businesses and basic phone and computer skills',
+      'A starter kit when training ends, such as a sewing machine, mehndi cones and supplies, or tools for the trade',
+      'Help finding paid work: wedding and festival bookings, local shops and boutiques, and selling through WhatsApp and Instagram',
+      'Women’s savings groups and small interest-free loans to grow the work',
+      'Help opening a bank account and applying for government skill and loan schemes',
+      'Women trainers, safe local venues and hours that fit around children and home',
+    ],
+    measures: ['Women who complete training', 'Women earning their own income after 6 and 12 months', 'Loans repaid, which fund the next woman'],
+    cannot: 'We can’t guarantee income. We only teach skills with real local demand, and help never depends on a woman sharing her story or photo.' },
+];
+
+// Stories reel. Until real, consented videos exist, each card says exactly what it is.
+const STORIES = [
+  { id: 's1', kind: 'Founders’ story · coming soon', scene: 'team', title: 'Why we started HEART', len: '60 s',
+    text: 'Three friends in Texas kept seeing the same thing: one missing piece, a fee, a tool, a test, holding a whole life back. This is why HEART exists.', cta: ['Read about us', '#about'] },
+  { id: 's2', kind: 'Real story · coming soon', scene: 'medical', title: 'Seeing again', len: '30 s',
+    text: 'A short video in the person’s own words, filmed only with their consent, showing the need, the help and the follow-up.', cta: ['Fund a medical need', '#needs'] },
+  { id: 's3', kind: 'Real story · coming soon', scene: 'education', title: 'Back in the classroom', len: '30 s',
+    text: 'A parent explains what changed when school fees were covered. No child appears on camera.', cta: ['Fund an education need', '#needs'] },
+  { id: 's4', kind: 'AI-animated explainer', scene: 'groceries', title: 'Where your $10 goes', len: '30 s',
+    text: 'An animated explainer, clearly labelled as AI-made, showing how a gift travels from you to a verified need.', cta: ['Give $10', '#donate'] },
+  { id: 's5', kind: 'AI-animated explainer', scene: 'family', title: 'Zakat, Sadaqah and General gifts', len: '30 s',
+    text: 'A simple animated guide to the three ways to give, and why Zakat is kept in its own fund.', cta: ['Choose how to give', '#donate'] },
+  { id: 's6', kind: 'Volunteer voice · coming soon', scene: 'community', title: 'What a home visit looks like', len: '30 s',
+    text: 'A volunteer explains how needs are checked: documents, references and a conversation, before anything goes live.', cta: ['Volunteer with us', '#get-involved'] },
+];
+
+// Testimonial slots. Shown as placeholders until real people give written permission.
+const VOICES = [
+  ['Donor', 'A short quote from a donor about why they give and what the updates meant to them.'],
+  ['Volunteer', 'A short quote from a volunteer about meeting a family and seeing progress.'],
+  ['Family supported', 'A short quote, shared with consent, about what changed for them.'],
+];
+
+// US states for the Join HEART form (our volunteers are in the US; programs run abroad).
+const US_STATES = ["Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "District of Columbia", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", "Minnesota", "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire", "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming"];
+
+// Ways US volunteers help. Programs run in India, so help here is mostly fundraising and outreach.
+const JOIN_WAYS = [
+  'Host or help at a fundraiser',
+  'Start a personal fundraising page (Ramadan, birthday, Eid)',
+  'Introduce HEART at my masjid, school or workplace',
+  'Connect us with businesses or employer matching',
+  'Social media, video or design',
+  'Accounting, legal, IT or grant writing',
+  'Donor thank-you calls and letters',
+  'Online mentoring or career guidance for students',
+];
+const PROFESSIONS = ['Student', 'Healthcare', 'Education', 'Engineering or IT', 'Business or finance', 'Legal', 'Homemaker', 'Retired', 'Other'];
+
+// Leadership roles, in the usual US nonprofit order. Names are added once confirmed.
+const LEADERS = {
+  board: [
+    ['Co-Founder & Executive Director', 'Leads HEART day to day: programs, partnerships and the team. Does not vote on their own role or pay.'],
+    ['Co-Founder & Treasurer', 'Oversees finances, the separate Zakat fund, budgets and the annual review of our books.'],
+    ['President', 'Chairs the board, represents HEART and makes sure board decisions are carried out.'],
+    ['Secretary', 'Keeps board records, minutes and policies, and makes sure we meet our legal filings.'],
+  ],
+  staff: [
+    ['Director of Programs', 'Leads intake, counseling and the plan for every person we support.'],
+    ['Director of Development', 'Leads fundraising, donor care and partnerships.'],
+    ['Zakat & Shariah Advisor', 'A qualified scholar who reviews Zakat criteria and how the Zakat fund is used.'],
+    ['Volunteer Coordinator', 'Recruits, trains and supports the volunteers who meet families and follow progress.'],
+  ],
+};
+const leaderCard = ([role, duty]) => `
+  <div class="card">
+    <div class="ph" style="width:120px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;padding:0">Photo</div>
+    <p class="small" style="margin:0;font-weight:700;color:var(--teal)">${role}</p>
+    <h3>Name to be added</h3><p class="small" style="margin:0">${duty}</p>
+  </div>`;
+
+// How HEART works with every person (shown on Home, Our Work and each program).
+const APPROACH = [
+  ['Listen and understand', 'We meet the person, learn their situation and verify the need with documents and references.'],
+  ['Counsel', 'One-on-one guidance on the real options, so the person makes an informed choice.'],
+  ['Find the right fit', 'We match them to the path that suits them: school, a trade, a job, treatment or family support.'],
+  ['Build a plan with experts', 'Career counselors, trade professionals or medical providers help write a plan with goals, costs and dates.'],
+  ['Provide the right support', 'Short-term or ongoing, based on the plan. Wherever possible we pay the school, clinic or supplier directly.'],
+  ['Follow up', 'Regular check-ins record progress against the plan. If the plan needs to change, we change it.'],
+  ['Report back to donors', 'You see what your gift did, from the starting point to each milestone reached.'],
+];
+
+// Our journey: milestones only. Proof links are added when a step is completed.
+const JOURNEY = [
+  { title: 'Founding team formed', note: 'Three co-founders in Texas come together around one idea: give people a real chance.', status: 'done', date: 'Date to confirm' },
+  { title: 'Texas nonprofit formation filed', note: 'Certificate of Formation with the Texas Secretary of State. Proof posted here once filed.', status: 'next' },
+  { title: 'EIN and nonprofit bank account', note: 'Federal tax ID and a dedicated bank account in HEART’s name.', status: 'planned' },
+  { title: 'IRS <span style="white-space:nowrap">501(c)(3)</span> application', note: 'Tax-exempt status. Until approved, we will not describe gifts as tax-deductible.', status: 'planned' },
+  { title: 'First verified needs go live', note: 'The first people we support, with their consent, cost and progress shown.', status: 'planned' },
+  { title: 'First progress report', note: 'What came in, what went out and what changed, published for everyone.', status: 'planned' },
+];
+
+// Sample needs for the mockup. Not real people. Amounts in whole dollars.
+const NEEDS = [
+  { id: 'n1', type: 'medical',   title: 'Cataract surgery so Rukhsana can see again', who: 'Rukhsana, 58', where: 'India', goal: 500, raised: 310, donors: 14, zakat: true,
+    story: ['Rukhsana raised four children alone after her husband died. A cataract has slowly taken the sight in her right eye.', 'Her doctor says a simple surgery can restore it. She cannot afford it.', 'Your gift goes to the clinic, not to her in cash. We will share her follow-up after the surgery.'],
+    costs: [['Surgery', 380], ['Medicine and eye drops', 70], ['Transport to appointments', 50]], provider: 'partner eye clinic' },
+  { id: 'n2', type: 'education', title: 'School fees and books for a Grade 9 student', who: 'A., 14 (student)', voice: 'a parent’s', where: 'India', goal: 400, raised: 120, donors: 5, zakat: false,
+    story: ['A. is top of her class in maths. After her father lost his job, her family can’t cover fees and books this year.', 'We won’t show her face or full name. Her teacher will share her progress each term.'],
+    costs: [['Term fees', 280], ['Books and supplies', 120]], provider: 'her school' },
+  { id: 'n3', type: 'groceries', title: 'Monthly groceries for a widow and her three children', who: 'Shabana, 39', where: 'India', goal: 900, raised: 600, donors: 22, zakat: true, monthly: 150, months: 6,
+    story: ['Shabana works part time and cares for three children. Since her husband passed away, food runs out before the month does.', 'This covers basic groceries for six months while she completes a certificate course.'],
+    costs: [['Groceries per month', 150], ['Months', 6]], provider: 'local grocery store vouchers' },
+  { id: 'n4', type: 'medical',   title: 'Blood tests and a heart check-up for an elderly man', who: 'Ramesh, 67', where: 'India', goal: 180, raised: 135, donors: 6, zakat: false,
+    story: ['Ramesh has had chest pain for weeks but has put off tests because of the cost.', 'His doctor has ordered blood work and an ECG.'],
+    costs: [['Blood tests', 110], ['ECG', 70]], provider: 'community clinic' },
+  { id: 'n5', type: 'debt',      title: 'Free a father from an interest-bearing loan', who: 'Farooq, 45', where: 'India', goal: 1200, raised: 450, donors: 9, zakat: true,
+    story: ['Farooq borrowed to pay hospital bills. The interest now takes most of his income each month.', 'We pay the lender directly against a verified statement, so the debt is closed for good.'],
+    costs: [['Remaining loan balance', 1200]], provider: 'the lender, against a statement' },
+  { id: 'n6', type: 'loan',      title: 'Interest-free loan for AC repair tools', who: 'Imran, 31', where: 'India', goal: 800, raised: 640, donors: 11, zakat: false, repaid: 0,
+    story: ['Imran is a trained AC technician but can’t afford his own tools, so he loses jobs.', 'This interest-free loan buys the tools. He repays $50 a month, and every repayment helps the next person.'],
+    costs: [['Tool kit', 650], ['Safety equipment', 150]], provider: 'tool supplier' },
+  { id: 'n7', type: 'family',    title: 'School and household support for two orphaned siblings', who: 'Two siblings, 8 and 11', voice: 'their grandmother’s', where: 'India', goal: 700, raised: 700, donors: 31, zakat: true,
+    story: ['Two siblings live with their grandmother after losing both parents.', 'This covered school costs and household essentials for the year. Fully funded, thank you.'],
+    costs: [['School costs', 400], ['Household essentials', 300]], provider: 'school and grandmother’s landlord' },
+];
+
+const NEED_TYPES = { medical: 'Medical & tests', education: 'Education', groceries: 'Monthly groceries', family: 'Widows & orphans', debt: 'Debt relief', loan: 'Interest-free loan' };
+
+// Funds and the gift types each one accepts (plan section 8). Zakat stays 100% to eligible people.
+const FUNDS = {
+  general: { name: 'Where it’s needed most', rule: 'HEART decides, based on verified needs. 100% to needs for now.' },
+  education: { name: 'Education', rule: '100% to education support.' },
+  medical: { name: 'Medical', rule: '100% to medical support.' },
+  needy: { name: 'Poor & needy families', rule: '100% to families in hardship.' },
+  orphans: { name: 'Widows & orphans', rule: '100% to widows and orphaned children.' },
+  women: { name: 'Women’s skills', rule: '100% to training, starter kits and small loans for women.' },
+};
+const NEED_FUND = { medical: 'medical', education: 'education', groceries: 'needy', family: 'orphans', debt: 'needy', loan: 'general' };
+
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const usd = n => '$' + Number(n).toLocaleString('en-US');
+const pct = n => Math.min(100, Math.round(n.raised / n.goal * 100));
+let release = 5;                                     // current preview release
+const isOpen = name => PAGES[name] && PAGES[name].rel <= release && PAGES[name].rel > 0;
+
+// Small badge on pages that are not public in the chosen release.
+const notYet = name => PAGES[name] && PAGES[name].rel > 1 ? `<p><span class="pill p-plan">Not public until R${PAGES[name].rel}</span></p>` : '';
+
+// Simple flat illustrations (no stock photos of people).
+const ICONS = {
+  book:  '<path d="M8 12h20a6 6 0 0 1 6 6v26a5 5 0 0 0-5-5H8z M56 12H36a6 6 0 0 0-6 6v26a5 5 0 0 1 5-5h21z" fill="currentColor"/>',
+  tool:  '<path d="M44 8a12 12 0 0 0-11 16L10 47l7 7 23-23a12 12 0 0 0 16-11l-7 4-6-6z" fill="currentColor"/>',
+  home:  '<path d="M32 8 6 30h7v24h14V40h10v14h14V30h7z" fill="currentColor"/>',
+  heart: '<path d="M32 54S8 40 8 23a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 17-24 31-24 31z" fill="currentColor"/>',
+  spool: '<path d="M16 8h32v8H16zM16 48h32v8H16zM21 16h22v32H21z" fill="currentColor"/><path d="M21 24l22 6M21 34l22 6" stroke="#fff" stroke-width="3"/>',   // thread spool
+};
+const icon = (k, c = 'teal') => `<span class="ico" style="--c:var(--c-${c}, var(--teal));--t:var(--t-${c}, var(--teal-soft))"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">${ICONS[k]}</svg></span>`;
+
+// Flat illustrations used as photos and video thumbnails until real, consented media exists.
+// Every one is labelled "Illustration" on the page. People are faceless by design.
+const person = (x, y, body, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-46" r="10" fill="#7a4b2e"/><path d="M-13 -33 h26 l4 36 h-34z" fill="${body}"/></g>`;
+const SCENES = {
+  education: `<rect width="320" height="200" fill="#d8ebfb"/><rect x="200" y="28" width="80" height="60" rx="6" fill="#fff"/><circle cx="240" cy="58" r="14" fill="#f4a51c"/>
+    <rect x="40" y="140" width="240" height="12" rx="4" fill="#8a5a3a"/>${person(120, 140, '#1f6fb2')}
+    <rect x="160" y="112" width="60" height="10" rx="2" fill="#c4501b"/><rect x="164" y="102" width="52" height="10" rx="2" fill="#7a3e9d"/><rect x="160" y="92" width="58" height="10" rx="2" fill="#0b7357"/>
+    <rect x="60" y="110" width="40" height="28" rx="3" fill="#123c33"/><rect x="64" y="114" width="32" height="20" fill="#9fd3f5"/>`,
+  skills: `<rect width="320" height="200" fill="#efe3f8"/><circle cx="235" cy="80" r="34" fill="none" stroke="#7a3e9d" stroke-width="16" stroke-dasharray="12 9"/><circle cx="235" cy="80" r="12" fill="#7a3e9d"/>
+    ${person(110, 160, '#f4a51c')}<path d="M97 109 a13 13 0 0 1 26 0z" fill="#f4a51c"/>
+    <rect x="160" y="140" width="80" height="40" rx="6" fill="#c4501b"/><rect x="185" y="130" width="30" height="12" rx="4" fill="none" stroke="#c4501b" stroke-width="5"/>
+    <path d="M40 60 l30 30 m-6 -36 a12 12 0 1 0 12 12" stroke="#123c33" stroke-width="8" stroke-linecap="round" fill="none"/>`,
+  groceries: `<rect width="320" height="200" fill="#fde6d6"/><path d="M40 110 L100 60 L160 110 V180 H40Z" fill="#fff" opacity=".7"/><rect x="85" y="130" width="30" height="50" fill="#c4501b" opacity=".5"/>
+    <path d="M180 90 h90 l-10 90 h-70z" fill="#b98451"/><circle cx="200" cy="84" r="14" fill="#5fae7e"/><circle cx="222" cy="78" r="13" fill="#0b7357"/><rect x="236" y="56" width="14" height="40" rx="6" fill="#f4a51c"/><circle cx="258" cy="84" r="11" fill="#b8285a"/>`,
+  family: `<rect width="320" height="200" fill="#fff0d9"/><path d="M60 110 L140 50 L220 110 V190 H60Z" fill="#c4501b"/><rect x="120" y="140" width="40" height="50" fill="#123c33"/>
+    <rect x="80" y="120" width="26" height="22" fill="#ffe2b0"/><rect x="174" y="120" width="26" height="22" fill="#ffe2b0"/>${person(250, 180, '#0b7357')}${person(278, 180, '#1f6fb2', .7)}<circle cx="280" cy="40" r="18" fill="#f4a51c"/>`,
+  medical: `<rect width="320" height="200" fill="#dff3ea"/><path d="M160 170 C110 140 80 115 80 85 A28 28 0 0 1 160 70 A28 28 0 0 1 240 85 C240 115 210 140 160 170Z" fill="#b8285a"/>
+    <rect x="150" y="80" width="20" height="56" rx="3" fill="#fff"/><rect x="132" y="98" width="56" height="20" rx="3" fill="#fff"/>
+    <path d="M40 40 v40 a24 24 0 0 0 48 0 v-40 M64 104 v30 a20 20 0 0 0 40 0" fill="none" stroke="#123c33" stroke-width="6" stroke-linecap="round"/><circle cx="104" cy="134" r="9" fill="#1f6fb2"/>`,
+  debt: `<rect width="320" height="200" fill="#fff4cc"/><rect x="40" y="88" width="70" height="34" rx="17" fill="none" stroke="#6b6b6b" stroke-width="12"/><rect x="210" y="88" width="70" height="34" rx="17" fill="none" stroke="#6b6b6b" stroke-width="12"/>
+    <path d="M128 90 l12 -14 M128 120 l12 14 M192 90 l-12 -14 M192 120 l-12 14" stroke="#f4a51c" stroke-width="6" stroke-linecap="round"/>${person(160, 170, '#0b7357')}<path d="M147 117 l-14 -22 M173 117 l14 -22" stroke="#7a4b2e" stroke-width="7" stroke-linecap="round"/>`,
+  loan: `<rect width="320" height="200" fill="#e6f3dd"/><g fill="#f4a51c" stroke="#b97a0a" stroke-width="3"><ellipse cx="90" cy="160" rx="34" ry="10"/><ellipse cx="90" cy="148" rx="34" ry="10"/><ellipse cx="90" cy="136" rx="34" ry="10"/><ellipse cx="90" cy="124" rx="34" ry="10"/></g>
+    <path d="M220 170 V110" stroke="#0b7357" stroke-width="8" stroke-linecap="round"/><path d="M220 120 C190 110 185 85 190 70 C210 75 222 95 220 120Z M220 105 C250 95 258 70 252 55 C232 62 220 80 220 105Z" fill="#5fae7e"/><rect x="190" y="168" width="60" height="16" rx="4" fill="#8a5a3a"/>`,
+  team: `<rect width="320" height="200" fill="#ffe7c2"/><circle cx="160" cy="70" r="40" fill="#f4a51c"/><path d="M0 150 Q160 110 320 150 V200 H0Z" fill="#0b7357"/>${person(115, 160, '#1f6fb2')}${person(160, 160, '#c4501b')}${person(205, 160, '#7a3e9d')}`,
+  women: `<rect width="320" height="200" fill="#fce4ef"/>
+    <g fill="#e8b48a"><ellipse cx="62" cy="112" rx="24" ry="28"/><rect x="38" y="52" width="10" height="44" rx="5"/><rect x="50" y="44" width="10" height="50" rx="5"/><rect x="62" y="46" width="10" height="48" rx="5"/><rect x="74" y="54" width="10" height="42" rx="5"/><rect x="78" y="98" width="28" height="10" rx="5" transform="rotate(-35 80 103)"/></g>
+    <g fill="none" stroke="#8b3a1a" stroke-width="2.5"><circle cx="62" cy="112" r="11"/><circle cx="62" cy="112" r="4" fill="#8b3a1a"/><path d="M43 62v18M55 54v20M67 56v18M79 64v14"/></g>
+    <rect x="176" y="140" width="124" height="12" rx="4" fill="#8a5a3a"/><path d="M196 138v-38h68a12 12 0 0 1 12 12v10h-12v16z" fill="#0a7a52"/><rect x="256" y="120" width="5" height="18" fill="#123c33"/><circle cx="212" cy="112" r="8" fill="#f4a51c"/>
+    <circle cx="152" cy="98" r="17" fill="#b8285a"/><circle cx="152" cy="100" r="11" fill="#7a4b2e"/><path d="M132 112h40l8 58h-56z" fill="#b8285a"/><path d="M170 132l26 4" stroke="#7a4b2e" stroke-width="6" stroke-linecap="round"/>`,
+  community: `<rect width="320" height="200" fill="#e3f0fb"/><path d="M0 160 H320 V200 H0Z" fill="#5fae7e"/>${person(70, 165, '#c4501b')}${person(115, 165, '#f4a51c', .75)}${person(165, 165, '#1f6fb2')}${person(210, 165, '#b8285a', .75)}${person(255, 165, '#7a3e9d')}<path d="M60 60 q100 -50 200 0" fill="none" stroke="#f4a51c" stroke-width="8" stroke-linecap="round"/>`,
+};
+const NEED_SCENE = { medical: 'medical', education: 'education', groceries: 'groceries', family: 'family', debt: 'debt', loan: 'loan' };
+const scene = (k, label) => `<svg class="scene" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: ${esc(label)}">${SCENES[k]}</svg>`;
+
+// Home banner: our programs in pictures. Each tile opens that program.
+// Illustrations until real, consented photos of HEART's work exist.
+const heroBanner = () => `
+  <div class="mosaic">${['education', 'women', 'health', 'family'].map(id => {
+    const p = PROGRAMS.find(x => x.id === id);
+    return `<a href="#program-${id}">${scene(PROGRAM_SCENE[id], p.title)}<span>${esc(p.title.split(' & ')[0])}</span></a>`;
+  }).join('')}<p class="small muted" style="grid-column:1/-1;margin:0">Illustrations. Real photos of our work will be added with consent.</p></div>`;
+
+// Video poster that loads nothing until tapped (plan section 10).
+// kind: what the final video will be, shown on the thumbnail so nothing is mistaken for real footage.
+const videoBox = (label, vertical, sceneKey = 'community', kind = 'Illustrated thumbnail') => `
+  <div class="video${vertical ? ' v' : ''}">
+    ${scene(sceneKey, label)}
+    <span class="cc">CC</span><span class="vtag">${esc(kind)}</span>
+    <button type="button" data-video="${esc(label)}" data-scene="${sceneKey}" data-kind="${esc(kind)}"><span class="play"></span><span class="vlabel">${esc(label)}</span></button>
+  </div>`;
+
+// Progress for one need: needed · received · remaining.
+const progress = n => `
+  <div class="bar" role="img" aria-label="${pct(n)} percent funded"><i style="width:${pct(n)}%"></i></div>
+  <div class="money"><span><b>${usd(n.raised)}</b> of ${usd(n.goal)}</span><span>${n.raised >= n.goal ? '<b>Fully funded</b>' : '<b>' + usd(n.goal - n.raised) + '</b> to go'}</span></div>`;
+
+// A need card. The share icon sits on the video, so sharing is one tap from anywhere a need appears.
+const needCard = n => `
+  <article class="card needc">
+    <div class="pwrap"><a href="#need-${n.id}" tabindex="-1" aria-hidden="true">${videoPoster(n)}</a>${shareIcon(n)}</div>
+    <span class="small muted">${esc(NEED_TYPES[n.type])} · ${esc(n.where)}</span>
+    <h3><a class="plain" href="#need-${n.id}">${esc(n.title)}</a></h3>
+    ${progress(n)}
+    <div class="row">${n.zakat ? '<span class="pill p-zakat">Zakat eligible</span>' : ''}${n.raised >= n.goal ? '<span class="pill p-done">Funded</span>' : ''}<span class="sample">Sample</span></div>
+  </article>`;
+const shareIcon = (n, donated = false) => `<button class="shareicon" type="button" data-sheet="${n.id}" data-donated="${donated ? 1 : 0}" aria-label="Share: ${esc(n.title)}">${SHARE_SVG.share}<span>Share</span></button>`;
+
+// Small icons for the share buttons.
+const SHARE_SVG = {
+  share: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>',
+  whatsapp: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+  facebook: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.7-.6z"/></svg>',
+  link: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+  more: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+};
+
+// Row of round share buttons (under a video, in the pop-up and on the thank-you page).
+function shareButtons(n, donated = false) {
+  const t = shareText(n, donated), enc = encodeURIComponent;
+  return `<div class="sharerow">
+    <a class="sr wa" target="_blank" rel="noopener" href="https://wa.me/?text=${enc(t + ' ' + needUrl(n, 'whatsapp'))}">${SHARE_SVG.whatsapp}<span>WhatsApp</span></a>
+    <button class="sr ig" type="button" data-igstory="${n.id}" data-donated="${donated ? 1 : 0}">${SHARE_SVG.instagram}<span>Story</span></button>
+    <a class="sr fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${enc(needUrl(n, 'facebook'))}">${SHARE_SVG.facebook}<span>Facebook</span></a>
+    <button class="sr" type="button" data-copylink="${needUrl(n, 'link')}">${SHARE_SVG.link}<span>Copy link</span></button>
+    <button class="sr" type="button" data-native="${n.id}" data-donated="${donated ? 1 : 0}">${SHARE_SVG.more}<span>More</span></button>
+  </div>`;
+}
+const videoPoster = n => `<div class="video" style="aspect-ratio:16/10">${scene(NEED_SCENE[n.type], n.title)}<span class="vtag">Illustration</span><span class="vlabel" style="display:grid;justify-items:center;gap:6px;position:relative"><span class="play"></span>30 s · ${esc(n.who)}</span></div>`;
+
+// Reusable form builder. Every form runs in demo mode: nothing is sent.
+const formHTML = (id, fields, button, extra = '') => `
+  <form data-form="${id}" novalidate>
+    <p class="small muted">Please don’t include medical records, ID numbers, bank details or children’s full names.</p>
+    ${fields.map(([name, label, type = 'text', opts]) => type === 'select'
+      ? `<div class="field"><label for="${id}-${name}">${label}</label><select id="${id}-${name}" name="${name}">${opts.map(o => `<option>${o}</option>`).join('')}</select></div>`
+      : type === 'textarea'
+      ? `<div class="field"><label for="${id}-${name}">${label}</label><textarea id="${id}-${name}" name="${name}" required></textarea></div>`
+      : `<div class="field"><label for="${id}-${name}">${label}</label><input id="${id}-${name}" name="${name}" type="${type}" required></div>`).join('')}
+    ${extra}
+    <label class="opt"><input type="checkbox" name="consent" required><span>HEART may use these details to reply to me, as described in the <a href="#privacy">privacy policy</a>.</span></label>
+    <button class="btn" type="submit">${button}</button>
+    <p class="status" role="status" aria-live="polite"></p>
+  </form>`;
+
+
+/* =====================================================================
+   PAGES
+   Each function returns the HTML for one page.
+   ===================================================================== */
+const VIEWS = {
+
+  home: () => `
+    <section class="hero"><div class="wrap split">
+      <div>
+        <h1>We don’t just give help. We give people a chance.</h1>
+        <p class="intro" style="margin-bottom:24px">We listen to people in genuine need in India, build a plan with experts, support every step and show you the progress.</p>
+        <div class="row">
+          ${isOpen('donate') ? '<a class="btn gold" href="#donate">Donate now</a>' : '<a class="btn" href="#get-involved">Get involved</a>'}
+          <a class="btn q" href="#our-work">See our programs</a>
+        </div>
+        <ul class="trustrow"><li>Every need verified</li><li>100% of Zakat to eligible people</li><li>Updates on your impact</li></ul>
+      </div>
+      ${heroBanner()}
+    </div></section>
+
+    <section class="band"><div class="wrap">
+      <span class="eyebrow">Our programs</span>
+      <h2>Where we focus</h2>
+      <div class="grid g3">${PROGRAMS.map(programCard).join('')}</div>
+    </div></section>
+
+    <section class="band alt"><div class="wrap">
+      <span class="eyebrow">Stories</span>
+      <h2>Real people. Real change.</h2>
+      <p class="intro">Tap a story to watch. Every video is labelled: real stories are filmed with consent, and explainers made with AI say so.</p>
+      <div class="reel">${STORIES.filter(st => st.id !== 's1').map(storyCard).join('')}</div>
+    </div></section>
+
+    ${isOpen('needs') ? `
+    <section class="band"><div class="wrap">
+      <span class="eyebrow">Fund a need</span>
+      <h2>Choose someone to help today</h2>
+      <p class="intro">See who needs help, how much is needed, how much has come in and what is left.</p>
+      <div class="grid g3">${NEEDS.filter(n => n.raised < n.goal).slice(0, 3).map(needCard).join('')}</div>
+      <p style="margin-top:24px"><a class="btn q" href="#needs">See all needs</a></p>
+    </div></section>` : ''}
+
+    ${homeGive()}
+
+    <section class="band quote"><div class="wrap">
+      <blockquote>
+        <p>“Charity does not decrease wealth.”</p>
+        <cite>Prophet Muhammad (peace be upon him) · Sahih Muslim</cite>
+      </blockquote>
+      <p class="small" style="margin:14px auto 0;text-align:center">What you give is not lost. It becomes someone’s school year, their health or their first steady paycheck.</p>
+    </div></section>
+
+    <section class="band alt"><div class="wrap">
+      <span class="eyebrow">How we work</span>
+      <h2>From first meeting to real progress</h2>
+      <p class="intro">The same seven careful steps for every person. That is how we make sure your gift does what we say it will.</p>
+      ${approachFlow()}
+    </div></section>
+
+    <section class="band"><div class="wrap">
+      <span class="eyebrow">Voices</span>
+      <h2>What people say</h2>
+      <div class="grid g3">${VOICES.map(([who, t]) => `<figure class="tcard" style="margin:0"><q>${t}</q><figcaption class="who"><span class="av">${who[0]}</span><span><b>${who}</b><br><span class="sample">Placeholder until a real, consented quote</span></span></figcaption></figure>`).join('')}</div>
+    </div></section>
+
+    <section class="band alt"><div class="wrap">
+      <span class="eyebrow">Our journey</span>
+      <h2>Building HEART, in the open</h2>
+      <p class="intro">HEART is a new Texas nonprofit, not yet tax-exempt. We show every step as it happens, with proof.</p>
+      ${journey()}
+    </div></section>
+
+    <section class="band"><div class="wrap">
+      <div class="cta">
+        <h2>One step can change a life.</h2>
+        <p>Give once, give monthly, or give your time.</p>
+        <div class="row" style="justify-content:center">${isOpen('donate') ? '<a class="btn gold" href="#donate">Donate now</a>' : ''}<a class="btn" style="background:#fff;color:var(--navy);border-color:#fff" href="#volunteer">Join HEART</a></div>
+        ${shareRow().replace('class="row small"', 'class="row small" style="justify-content:center;color:#dbe9f2"')}
+      </div>
+    </div></section>`,
+
+  'our-work': () => `
+    <section class="band"><div class="wrap">
+      <h1>Our work</h1>
+      <p>We are starting small and doing it carefully. Every program shows its status, so you always know what is running today and what is planned.</p>
+      <ul class="small" style="list-style:none;padding:0;display:grid;gap:6px">${[...new Set([...PROGRAMS.map(p => p.status), 'future'])].map(k =>
+        `<li>${statusPill(k)} ${STATUS[k][2]}</li>`).join('')}</ul>
+      <div class="grid g2">${PROGRAMS.map(programCard).join('')}</div>
+    </div></section>
+
+    <section class="band alt" id="approach"><div class="wrap">
+      <h2>How we work</h2>
+      <p>The same seven steps for every person, whether the need is a school fee or a full career path.</p>
+      ${approachFlow()}
+    </div></section>
+
+    <section class="band"><div class="wrap grid g2" style="align-items:start">
+      <div>
+        <h2>The updates you’ll get</h2>
+        <p><b>If you sponsor a person</b> (for example a student or a family), you’ll get an update at each milestone:</p>
+        <ol class="small">
+          <li>Starting point: where they are today, with consent</li>
+          <li>Plan agreed: goal, cost and timeline</li>
+          <li>Support started: what was paid, and to whom</li>
+          <li>Progress check-ins: every term or every month</li>
+          <li>Goal reached: certificate, job, recovery or a stable month</li>
+        </ol>
+        <p><b>If you give to a fund or a program</b>, you’ll get a short program update every quarter and our annual report.</p>
+        <div class="note small">A sponsorship is a gift to HEART’s fund for that program. If the person leaves the program or their need ends early, your gift continues with the next person in the same program, and we tell you.</div>
+      </div>
+      <div class="card">
+        <h3>Our promise to donors</h3>
+        <ul class="promise small">
+          <li>Every need is verified before it goes live, with documents and the provider.</li>
+          <li>Wherever possible we pay the school, clinic or supplier directly, not cash to individuals.</li>
+          <li>Two people approve every case and every payment.</li>
+          <li>Every case has a written plan with a review date.</li>
+          <li>Zakat is kept in a separate fund and goes 100% to eligible people.</li>
+          <li>We publish what came in, what went out and what changed.</li>
+          <li>We protect dignity: first names only, consent for every story, no children’s faces.</li>
+        </ul>
+      </div>
+    </div></section>
+
+    <section class="band alt"><div class="wrap">
+      <h2>Our wider vision</h2>
+      <p>These are long-term ideas, not work we do today.</p>
+      <div class="grid g3">
+        ${['Emergency relief', 'Environmental work', 'Mission-aligned enterprises'].map(t => `<div class="card">${statusPill('future')}<h3>${t}</h3></div>`).join('')}
+      </div>
+    </div></section>`,
+
+  needs: () => `
+    <section class="band"><div class="wrap">
+      ${notYet('needs')}
+      <h1>Fund a need</h1>
+      <p>Every need here is checked with the provider before it goes live. You give to HEART’s fund for that need; we pay the school, clinic or supplier directly and share the follow-up.</p>
+      <div class="chips" role="group" aria-label="Filter needs">
+        ${[['all', 'All'], ...Object.entries(NEED_TYPES)].map(([k, v]) => `<button class="chip" type="button" data-filter="${k}" aria-pressed="${k === 'all'}">${v}</button>`).join('')}
+      </div>
+      <div class="grid g3" id="needgrid" style="margin-top:20px">${NEEDS.map(needCard).join('')}</div>
+      <p class="small muted" style="margin-top:16px">All needs shown are sample data for the mockup. No real person is shown.</p>
+    </div></section>
+    <section class="band alt"><div class="wrap">${quickGive()}</div></section>`,
+
+  about: () => `
+    <section class="band"><div class="wrap split">
+      <div>
+        <h1>About HEART</h1>
+        <p style="font-size:19px">H.E.A.R.T. stands for <b>Humanitarian Efforts for Assistance, Relief and Transformation</b>.</p>
+        <p>We support people based on genuine need, without discrimination by religion, caste, sect or background. We start small, check every need, and stay with people long enough to see what changed.</p>
+        <a class="btn q" href="#team">Meet the team</a>
+      </div>
+      <div class="card"><h3>What guides us</h3>
+        <ul><li><b>Dignity.</b> People decide what is shared about them.</li><li><b>Honesty.</b> We say what exists, what is planned and what we can’t do.</li><li><b>Care.</b> Some needs don’t end, and that’s fine.</li><li><b>Accountability.</b> Every dollar traced from gift to provider.</li></ul>
+      </div>
+    </div></section>
+    <section class="band alt"><div class="wrap split">
+      <div>
+        <span class="eyebrow">Our story</span>
+        <h2>Why we started HEART</h2>
+        <p>Three friends in Texas kept seeing the same thing: one missing piece, a fee, a tool, a test, holding a whole life back. HEART exists to fill that missing piece, carefully and in the open.</p>
+      </div>
+      <div>${videoBox('Why we started HEART · 60 s', false, 'team', 'Founders’ video · coming soon')}</div>
+    </div></section>`,
+
+  team: () => `
+    <section class="band"><div class="wrap split">
+      <div>
+        <h1>Our team</h1>
+        <p style="font-size:19px"><b>We are a volunteer-led team of professionals and community members in Texas who believe a single, well-planned step can change the course of a life.</b></p>
+        <p>Our founders bring together experience in business, technology and community service. None of us is paid by HEART today. We give our time so that every dollar you give goes to the people it is meant for.</p>
+      </div>
+      <div class="illus">${scene('team', 'Three co-founders standing together')}</div>
+    </div></section>
+    <section class="band alt"><div class="wrap">
+      <span class="eyebrow">Our foundation</span>
+      <h2>HEART Board of Directors</h2>
+      <p class="intro">The foundation HEART stands on. The board sets direction, approves budgets and makes sure every dollar is used as promised.</p>
+      <div class="grid g4">${LEADERS.board.map(leaderCard).join('')}</div>
+      <span class="eyebrow" style="margin-top:56px">Our people</span>
+      <h2>The HEART Team</h2>
+      <p class="intro">The people who run our programs and report to the Executive Director.</p>
+      <div class="grid g4">${LEADERS.staff.map(leaderCard).join('')}</div>
+      <p class="small muted" style="margin-top:18px">Names, photos and bios are added once each person confirms. Under Texas law the President and the Secretary must be different people.</p>
+    </div></section>
+    <section class="band"><div class="wrap grid g3">
+      <div class="card"><h3>Advisors</h3><p class="small">Professionals in education, careers, health and Islamic finance who guide our programs. Listed here once confirmed in writing.</p></div>
+      <div class="card"><h3>Volunteers</h3><p class="small">Counselors, mentors and local volunteers who meet families and follow progress.</p><a href="#volunteer">Join our volunteers</a></div>
+      <div class="card"><h3>How we are governed</h3><p class="small">Two-person approval for every case and payment, written conflict-of-interest rules and an annual review of our books.</p></div>
+    </div></section>`,
+
+  updates: () => `
+    <section class="band"><div class="wrap">
+      ${notYet('updates')}
+      <h1>Stories & updates</h1>
+      <div class="grid g2">
+        <a class="card" href="#update-sample"><span class="small muted">Update · Sample date</span><h3>What a real update will look like</h3><p class="small">The need, what we did, what we heard, next check-in.</p><span class="sample">Sample</span></a>
+        <a class="card" href="#media"><span class="small muted">Videos</span><h3>Short videos from our work</h3><p class="small">30-second clips, captioned.</p></a>
+      </div>
+    </div></section>`,
+
+  'update-sample': () => `
+    <section class="band"><div class="wrap" style="max-width:760px">
+      ${notYet('update-sample')}
+      <p class="small muted">Update · Sample date · Family & community</p>
+      <h1>A plain, specific title for the update</h1>
+      ${videoBox('Follow-up video · 30 s', false)}
+      <h3 style="margin-top:24px">The need</h3><p class="ph">What we found, in one or two sentences.</p>
+      <h3>What we did</h3><p class="ph">What was provided, through which provider.</p>
+      <h3>What we heard</h3><p class="ph">What the person told us at follow-up, with consent.</p>
+      <h3>Next check-in</h3><p class="ph">Date.</p>
+      <p class="small muted">Shared with consent. Names and places changed where needed.</p>${shareRow()}
+    </div></section>`,
+
+  media: () => `
+    <section class="band"><div class="wrap">
+      ${notYet('media')}
+      <h1>Videos & gallery</h1>
+      <div class="reel">${STORIES.map(storyCard).join('')}</div>
+      <h2 style="margin-top:40px">Gallery</h2>
+      <div class="gallery">${['education', 'skills', 'groceries', 'medical', 'family', 'loan', 'community', 'team'].map(k => `<button type="button" data-photo="${k[0].toUpperCase() + k.slice(1)}" data-scene="${k}" aria-label="Open image: ${k}">${scene(k, k)}</button>`).join('')}</div>
+      <p class="small muted" style="margin-top:14px">Until we have real footage, short explainers are animated and clearly labelled “AI-animated”. Stories of real people always use real, consented video.</p>
+    </div></section>`,
+
+  trust: () => `
+    <section class="band"><div class="wrap">
+      ${notYet('trust')}
+      <h1>Trust & transparency</h1>
+      <div class="scroll"><table>
+        <tr><th>Item</th><th>Status</th><th>Checked</th></tr>
+        <tr><td>Texas nonprofit formation</td><td>Not filed yet</td><td>Dec 2026</td></tr>
+        <tr><td>EIN</td><td>Not issued yet</td><td>Dec 2026</td></tr>
+        <tr><td>IRS 501(c)(3)</td><td>Not applied yet</td><td>Dec 2026</td></tr>
+        <tr><td>Financial reports</td><td>None yet</td><td>—</td></tr>
+      </table></div>
+      <h2 style="margin-top:32px">Fund rules</h2>
+      <div class="grid g2">
+        ${[['Zakat', '100% to eligible widows, orphans and the very poor. Nothing for admin. Separate account.'], ['Sadaqah', '100% to people in genuine need.'], ['Education · Medical', '100% to that purpose, paid to the provider.'], ['Where it’s needed most', 'HEART decides, based on verified needs.']].map(([a, b]) => `<div class="card"><h3>${a}</h3><p class="small">${b}</p></div>`).join('')}
+      </div>
+      <div class="note" style="margin-top:24px"><b>Check before you give.</b> HEART only collects through this website and the bank details shown here. We never ask for money by personal message.</div>
+    </div></section>`,
+
+  'get-involved': () => `
+    <section class="band"><div class="wrap split" style="align-items:start">
+      <div>
+        <h1>Get involved</h1>
+        <p>Our programs run in India with checked local partners. Here in the US, the most useful help is raising funds, spreading the word and lending a professional skill.</p>
+        <ul><li>Host or help at a fundraiser</li><li>Introduce HEART to your masjid, school or workplace</li><li>Social media, video and design</li><li>Accounting, legal, IT and grant writing</li></ul>
+        <div class="row">${isOpen('partners') ? '<a class="btn q" href="#partners">NGO partners</a>' : ''}${isOpen('sponsor') ? '<a class="btn q" href="#sponsor">Sponsor</a>' : ''}<a class="btn q" href="#contact">Contact</a></div>
+      </div>
+      <div class="card"><h2>Join HEART</h2><p>Give what you can: an evening, a skill or an introduction.</p><a class="btn gold" href="#volunteer" style="justify-self:start">Join HEART</a></div>
+    </div></section>`,
+
+  volunteer: () => `
+    <section class="band"><div class="wrap split" style="align-items:start">
+      <div>
+        <span class="eyebrow">Join HEART</span>
+        <h1>There’s a place for you here.</h1>
+        <p class="intro">HEART isn’t only ours. It belongs to everyone who wants to help.</p>
+        <p>Some people give money. Some give an evening, a skill, or one phone call to a friend who might give. All of it moves the same work forward: a student back in school, a family through a hard month, a patient finally getting care.</p>
+        <blockquote class="verse"><p>“Cooperate in righteousness and piety.”</p><cite>Qur’an 5:2</cite></blockquote>
+        <p>We only ask for what you can really give. Fill in the short form and someone from our team will call you to talk it through.</p>
+        <div class="illus" style="margin-top:24px">${scene('community', 'People standing together')}</div>
+      </div>
+      <form data-form="volunteer" class="card" novalidate style="gap:14px">
+        <h2 style="margin:0">Join HEART</h2>
+        <p class="small muted" style="margin:0">Takes about a minute.</p>
+        <div class="field"><label for="v-name">Full name</label><input id="v-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="grid g2" style="gap:12px">
+          <div class="field"><label for="v-email">Email</label><input id="v-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="v-phone">Phone</label><input id="v-phone" name="phone" type="tel" autocomplete="tel" required></div>
+        </div>
+        <div class="grid g2" style="gap:12px">
+          <div class="field"><label for="v-city">City</label><input id="v-city" name="city" type="text" autocomplete="address-level2" required></div>
+          <div class="field"><label for="v-state">State</label><select id="v-state" name="state" required><option value="">Choose…</option>${US_STATES.map(st => `<option${st === 'Texas' ? ' selected' : ''}>${st}</option>`).join('')}</select></div>
+        </div>
+        <div class="field"><label for="v-prof">Profession</label><select id="v-prof" name="profession" required><option value="">Choose…</option>${PROFESSIONS.map(o => `<option>${o}</option>`).join('')}</select></div>
+        <fieldset><legend>How would you like to help? <span class="muted" style="font-weight:400">(choose any)</span></legend>
+          ${JOIN_WAYS.map(o => `<label class="opt" style="padding:9px 12px"><input type="checkbox" name="help" value="${o}"><span>${o}</span></label>`).join('')}
+        </fieldset>
+        <label class="opt"><input type="checkbox" name="consent" required><span>I’m 18 or older, and HEART may contact me about joining, as described in the <a href="#privacy">privacy policy</a>.</span></label>
+        <button class="btn gold" type="submit">Join HEART</button>
+        <p class="status" role="status" aria-live="polite"></p>
+        <p class="small muted" style="margin:0">Outside the US? <a href="#contact">Write to us</a>. On the live site, your details go to HEART’s secure volunteer list and the team gets an email alert.</p>
+      </form>
+    </div></section>`,
+
+  partners: () => `
+    <section class="band"><div class="wrap split" style="align-items:start">
+      <div>${notYet('partners')}<h1>NGO & partner organisations</h1>
+        <p>We work through checked partners: schools, clinics, training centres and local NGOs.</p>
+        <h3>What we check</h3><ul><li>Legal registration</li><li>Leadership and finances</li><li>Safeguarding</li><li>A lawful way to receive funds (FCRA for India)</li></ul>
+        <p class="small">No partner is named here until signed and verified.</p></div>
+      <div>${formHTML('partner', [['org', 'Organisation name'], ['country', 'Country'], ['email', 'Email', 'email'], ['work', 'Your area of work', 'textarea']], 'Send inquiry')}</div>
+    </div></section>`,
+
+  sponsor: () => `
+    <section class="band"><div class="wrap split" style="align-items:start">
+      <div>${notYet('sponsor')}<h1>Sponsor & corporate partners</h1>
+        <p>Fund a training group, tools, a term of school fees or a medical camp. We agree the scope, report back without names, and recognise you only with your permission.</p></div>
+      <div>${formHTML('sponsor', [['name', 'Your name'], ['org', 'Organisation (optional)'], ['email', 'Email', 'email'], ['offer', 'What would you like to support?', 'textarea']], 'Send inquiry')}</div>
+    </div></section>`,
+
+  contact: () => `
+    <section class="band"><div class="wrap split" style="align-items:start">
+      <div><h1>Contact us</h1>
+        <p>Writing is as welcome as calling. We reply within <span class="sample">3 working days (to confirm)</span>.</p>
+        <p>Email: <span class="sample">info@heartuf.org</span><br>WhatsApp: <span class="sample">number to confirm</span><br>Mailing address: <span class="sample">to confirm</span></p>
+        <p class="small">In an emergency, call 911 or your local emergency number.</p></div>
+      <div>${formHTML('contact', [['name', 'Your name'], ['email', 'Email', 'email'], ['topic', 'Topic', 'select', ['General question', 'Volunteering', 'Giving', 'Press', 'Website problem']], ['message', 'Message', 'textarea']], 'Send message')}</div>
+    </div></section>`,
+
+  donate: () => donatePage(),
+
+  'thank-you': () => `
+    <section class="band"><div class="wrap" style="max-width:760px">
+      ${notYet('thank-you')}
+      <h1>Thank you</h1>
+      <div class="ok"><p style="margin:0">Your payment is being confirmed by our payment provider. Your receipt will arrive by email in a few minutes.</p></div>
+      ${gift.need ? needShare(NEEDS.find(x => x.id === gift.need), true) : `<div class="sharebox"><h3 style="margin:0">Ask a friend to join you</h3>${shareRow()}</div>`}
+      <p style="margin-top:16px">${lastGift ? esc(lastGift) : 'Gift summary appears here.'}</p>
+      ${lastLines.length > 1 ? `<table><tr><th>Your receipt lists</th><th class="n">Amount</th></tr>${lastLines.map(([a, b]) => `<tr><td>${esc(a)}</td><td class="n">${usd(b)}</td></tr>`).join('')}</table>` : ''}
+      <p>Reference: <b>don_sample123</b></p>
+      <p class="small">Monthly gift? <a href="#manage">Change or cancel it any time</a>.</p>
+    </div></section>`,
+
+  manage: () => `
+    <section class="band"><div class="wrap" style="max-width:760px">
+      ${notYet('manage')}
+      <h1>Manage your monthly gift</h1>
+      <p>Enter the email you gave with. We’ll send a secure link where you can change the amount, update your card or cancel.</p>
+      ${formHTML('manage', [['email', 'Email', 'email']], 'Send me a secure link')}
+    </div></section>`,
+
+  campaign: () => {
+    const n = NEEDS[2];
+    return `
+    <section class="band"><div class="wrap split">
+      <div>${videoBox('Campaign reel · 30 s', true)}</div>
+      <div>${notYet('campaign')}<p class="small muted">Campaign template · linked from one social post</p>
+        <h1>${esc(n.title)}</h1><p>${esc(n.story[0])}</p>${progress(n)}
+        <p style="margin-top:16px"><a class="btn" href="#donate" data-need="${n.id}">Give to this campaign</a></p>
+        <p class="small">We’ll post an update by the end of the month.</p>${shareRow()}</div>
+    </div></section>`;
+  },
+
+  help: () => `
+    <section class="band"><div class="wrap split" style="align-items:start">
+      <div>${notYet('help')}<h1>Request support</h1>
+        <p>Tell us a little about what you need. A person will read it. This is private and is never shared with donors.</p>
+        <div class="note"><b>In danger right now?</b> Call 911 or your local emergency number. We are not an emergency service.</div>
+        <p class="small">Please don’t send medical records, ID numbers or children’s full names here. We’ll ask safely later if needed.</p></div>
+      <div>${formHTML('help', [['name', 'Your first name'], ['reach', 'Email or phone'], ['type', 'What kind of help?', 'select', ['Medical or tests', 'Education', 'Groceries', 'Family support', 'Debt', 'Other']], ['message', 'A few words about your situation', 'textarea']], 'Send privately')}</div>
+    </div></section>`,
+
+  privacy: () => legalPage('Privacy policy', [
+    ['What we collect', 'Your name, email, mailing address (if you give it), gift amount, gift type and purpose. Payment providers confirm whether a payment succeeded. We never receive or store your full card number.'],
+    ['How we use it', 'To process your gift, send receipts and year-end statements, keep required financial records and, only if you agree, send updates about our work.'],
+    ['What we never do', 'We never sell, rent or trade donor information. We do not use advertising trackers, and we never share donor details with analytics tools.'],
+    ['People we support', 'Requests for help are kept in a separate, restricted system, never mixed with donor or marketing data, and never used for marketing. Stories are shared only with written consent. We never show children’s faces.'],
+    ['Payment processors', 'Card and bank payments are processed by Stripe; PayPal and Venmo payments by PayPal. Their privacy policies apply to the payment step.'],
+    ['Children', 'This site is not directed to children under 13, and we do not knowingly collect their information online.'],
+    ['Your choices', 'You can ask to see, correct or delete your information, or unsubscribe from emails at any time. Some gift records must be kept for tax and audit purposes.'],
+    ['Contact', 'Email info@heartuf.org (to confirm) or write to our mailing address (to confirm).'],
+  ]),
+  terms: () => legalPage('Terms and conditions', [
+    ['Who we are', 'This website is operated by H.E.A.R.T. United Foundation, a Texas nonprofit corporation (formation pending).'],
+    ['Using this site', 'By using this site you agree to these terms. Please don’t misuse the site, try to break its security or submit false information.'],
+    ['Donations', 'Gifts are voluntary and are governed by our Donation & Refund Terms. HEART has final control over how gifts are used, always within the purpose you chose.'],
+    ['Information on this site', 'Content is for general information only. It is not legal, tax, medical or financial advice. Please consult your own advisor about your taxes and Zakat.'],
+    ['Stories and images', 'People’s stories are shared with their consent. Images marked “Illustration” are artwork, not photos of real people.'],
+    ['Intellectual property', 'Text, logos and design belong to HEART unless stated. You may share our pages with a link; please don’t copy our name or logo to raise money.'],
+    ['Links to other sites', 'Links to other websites are for convenience and are not endorsements.'],
+    ['Limits of liability', 'The site is provided “as is”. To the extent the law allows, HEART is not liable for losses arising from use of the site.'],
+    ['Governing law', 'These terms are governed by the laws of the State of Texas, United States.'],
+    ['Changes', 'We may update these terms. The date at the top shows the latest version.'],
+  ]),
+  accessibility: () => legalPage('Accessibility', [
+    ['Our goal', 'We aim to meet WCAG 2.2 Level AA.'],
+    ['What that means', 'Everything works by keyboard with a visible focus ring. Videos have captions and transcripts and never play on their own. Text has strong contrast.'],
+    ['Tell us', 'If something doesn’t work for you, email us and we will fix it or help you another way.'],
+  ]),
+  safeguarding: () => legalPage('Safeguarding', [
+    ['Our commitment', 'Everyone we work with has the right to be safe and treated with dignity.'],
+    ['People working with us', 'Staff and volunteers who work with children or vulnerable adults are checked and trained, and follow a written code of conduct.'],
+    ['Consent', 'We never make help depend on sharing a story or photo. Consent can be withdrawn at any time.'],
+    ['Raise a concern', 'Email safeguarding@heartuf.org (to confirm). Every concern is taken seriously and handled confidentially.'],
+  ]),
+  'donation-terms': () => legalPage('Donation & refund terms', [
+    ['Gift purpose', 'Gifts to a fund are used only for that fund’s purpose. Gifts to a specific need go to HEART’s fund for that kind of need.'],
+    ['Fully funded needs', 'If a need is fully funded or cannot go ahead, your gift goes to the next verified need in the same fund, and we tell you. Zakat never leaves the Zakat fund.'],
+    ['HEART’s control of gifts', 'As the law requires for charitable gifts, HEART keeps final control over the use of all donations, always within the purpose you chose.'],
+    ['Receipts', 'Every gift receives an email receipt. For gifts of $250 or more, the receipt states the amount and whether you received any goods or services in return. Gifts above $75 that include goods or services (such as a dinner ticket) show the deductible portion.'],
+    ['Tax status', 'HEART has not yet been recognized by the IRS as tax-exempt under section 501(c)(3), so gifts are not currently tax-deductible. If recognition later applies to past gifts, we will tell donors.'],
+    ['Refunds', 'Mistaken or duplicate gifts are refunded if you contact us within 30 days. Otherwise gifts are final, because they may already have been used.'],
+    ['Monthly gifts', 'Monthly gifts can be changed or cancelled at any time from the link in your receipt or by emailing us.'],
+    ['Zelle and checks', 'Send only to the exact name “H.E.A.R.T. United Foundation”. HEART never asks for money by personal message or to a personal account.'],
+  ]),
+  legal: () => legalPage('Legal & disclosures', [
+    ['Legal name', 'H.E.A.R.T. United Foundation (Humanitarian Efforts for Assistance, Relief and Transformation).'],
+    ['Legal status', 'A Texas nonprofit corporation. Formation filing with the Texas Secretary of State: pending. File number added once filed.'],
+    ['EIN (federal tax ID)', 'Pending. Added here once issued by the IRS.'],
+    ['IRS tax-exempt status', 'Not yet recognized under section 501(c)(3). Until recognition, gifts are not tax-deductible. We will post our IRS determination letter here once received.'],
+    ['Public documents', 'Once available, our IRS exemption application (Form 1023), determination letter and the three most recent annual returns (Form 990) will be posted here and provided on request, as federal law requires.'],
+    ['Texas financial records', 'As required by Texas law (Business Organizations Code §22.353) where it applies, our financial records and annual reports are available for public inspection on request.'],
+    ['State registration', 'Texas has no general charity registration. Before asking for donations in states that require registration, HEART will register there.'],
+    ['Non-discrimination', 'HEART serves people based on need, regardless of religion, caste, sect, race, gender or background.'],
+    ['Payment processing', 'Online payments are processed by Stripe and PayPal. HEART does not store card numbers.'],
+    ['Mailing address', 'To be added once HEART’s registered address is confirmed.'],
+  ]),
+  staff: () => staffPage(),
+};
+
+// Policy pages share one simple layout.
+// Long-form legal page: draft text, numbered sections, marked for attorney review.
+function legalPage(title, sections) {
+  const key = Object.keys(PAGES).find(k => PAGES[k].title.split(' ')[0] === title.split(' ')[0]);
+  return `<section class="band"><div class="wrap" style="max-width:820px">${notYet(key)}<h1>${title}</h1>
+    <p class="small muted">Last updated: to confirm · Draft for attorney review before the site goes live.</p>
+    ${sections.map(([h, t], i) => `<h2 style="font-size:20px;margin-top:26px">${i + 1}. ${h}</h2><p>${t}</p>`).join('')}
+    <p class="small muted" style="margin-top:28px">Questions about this page? <a href="#contact">Contact us</a>.</p></div></section>`;
+}
+
+/* =====================================================================
+   SHARE A NEED
+   Each need has its own link. On the live site that link carries a preview
+   card (Open Graph image with the photo, progress and amount left), so
+   WhatsApp, Facebook and iMessage show it automatically.
+   ===================================================================== */
+const needUrl = (n, src) => `https://heartuf.org/needs/${n.id}?utm_source=${src}`;   // utm_source counts shares per app, no personal data
+const shareText = (n, donated) => donated
+  ? `I just gave to help: ${n.title}. ${usd(Math.max(0, n.goal - n.raised))} to go. Will you join me?`
+  : `${n.title}. ${usd(Math.max(0, n.goal - n.raised))} still needed, and every need is verified by H.E.A.R.T. United Foundation.`;
+
+function needShare(n, donated = false) {
+  const t = shareText(n, donated), enc = encodeURIComponent;
+  return `
+    <div class="sharebox">
+      <h3 style="margin:0">${donated ? 'Ask a friend to join you' : 'Share this need'}</h3>
+      <p class="small muted" style="margin:0">One share can bring the next gift. Your message:</p>
+      <p class="sharemsg">${esc(t)}<br><span class="muted">heartuf.org/needs/${n.id}</span></p>
+      ${shareButtons(n, donated)}
+      <p class="small muted" style="margin:0">We never show how much you gave unless you choose to say it.</p>
+    </div>`;
+}
+
+// The pop-up that opens from the share icon on a video.
+function openSheet(n, donated) {
+  $('#m-content').innerHTML = `
+    <div class="mbody sheet">
+      <h2 id="m-title" style="margin:0">Share this need</h2>
+      <div class="sheetneed">${scene(NEED_SCENE[n.type], n.title)}<div><b>${esc(n.title)}</b>${progress(n)}</div></div>
+      ${shareButtons(n, donated)}
+      <p class="small muted" style="margin:0">Your friends see the video, what’s needed and what’s left.</p>
+    </div>`;
+  $('#modal').classList.add('small');
+  $('#modal').showModal();
+}
+
+// Instagram has no web share link, so we make a story image (1080 × 1920 on the live site).
+// On phones the share sheet sends it straight to Instagram; the donor adds a link sticker.
+function openStory(n, donated) {
+  $('#m-content').innerHTML = `
+    <div class="mmedia storycard">
+      ${scene(NEED_SCENE[n.type], n.title)}
+      <div class="sc-in">
+        <span class="sc-logo">H.E.A.R.T. United Foundation</span>
+        ${donated ? '<span class="sc-tag">I gave ❤</span>' : ''}
+        <b class="sc-title">${esc(n.title)}</b>
+        <div class="bar"><i style="width:${pct(n)}%"></i></div>
+        <span><b>${usd(n.raised)}</b> of ${usd(n.goal)} · <b>${usd(Math.max(0, n.goal - n.raised))} to go</b></span>
+        <span class="sc-link">heartuf.org/needs/${n.id}</span>
+      </div>
+    </div>
+    <div class="mbody">
+      <h2 id="m-title" style="margin:0">Your Instagram story</h2>
+      <ol class="small" style="margin:0;padding-left:20px">
+        <li>Tap <b>Share to Instagram</b> on your phone (or save the image).</li>
+        <li>In Instagram, choose <b>Your story</b>.</li>
+        <li>Add a <b>Link</b> sticker with heartuf.org/needs/${n.id}.</li>
+      </ol>
+      <div class="row"><button class="btn gold" type="button" data-soon="Share to Instagram" data-msg="Preview: on a phone this opens Instagram with the story image ready.">Share to Instagram</button><button class="btn q" type="button" data-soon="Save image" data-msg="Preview: on the live site this saves a 1080 × 1920 story image.">Save image</button></div>
+      <p class="small muted" style="margin:0">The image updates automatically as gifts come in.</p>
+    </div>`;
+  $('#modal').classList.remove('small');
+  $('#modal').showModal();
+}
+
+// Share buttons: plain links, no third-party scripts.
+function shareRow() {
+  const url = encodeURIComponent('https://heartuf.org');
+  return `<div class="row small"><span>Share:</span>
+    <a href="https://wa.me/?text=${url}">WhatsApp</a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u=${url}">Facebook</a>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=${url}">LinkedIn</a>
+    <button class="btn q" type="button" data-copy style="min-height:36px;padding:4px 12px">Copy link</button></div>`;
+}
+
+
+/* =====================================================================
+   SHARED BLOCKS: program card, approach steps, journey, home give box
+   ===================================================================== */
+const PROGRAM_SCENE = { education: 'education', skills: 'skills', family: 'family', health: 'medical', women: 'women' };
+
+function programCard(p) {
+  return `<a class="card prog" href="#program-${p.id}" style="--c:var(--c-${p.color})">
+    ${icon(p.icon, p.color)}${statusPill(p.status)}
+    <h3>${p.title}</h3><p class="small" style="margin:0">${p.line}</p></a>`;
+}
+
+function storyCard(st) {
+  return `<button class="story" type="button" data-story="${st.id}" aria-label="Watch: ${esc(st.title)}">
+    ${scene(st.scene, st.title)}<span class="vtag">${esc(st.kind)}</span>
+    <span class="in"><span class="play"></span><b>${esc(st.title)}</b><span class="small">${st.len}</span></span></button>`;
+}
+
+// Fill and open the pop-up. Real build: the video's YouTube copy (from the "videos" table in
+// backend/schema.sql) loads here from youtube-nocookie.com, only after the tap. The same file is
+// also posted as an Instagram Reel and a Facebook Reel, so we record once and publish everywhere.
+function openModal({ title, kind, sceneKey, text = '', cta }) {
+  $('#m-content').innerHTML = `
+    <div class="mmedia">${scene(sceneKey, title)}<span class="vtag">${esc(kind)}</span><p>Video plays here<br><span class="small" style="font-weight:400">No file in this preview</span></p></div>
+    <div class="mbody">
+      <h2 id="m-title" style="margin:0">${esc(title)}</h2>
+      ${text ? `<p style="margin:0">${esc(text)}</p>` : ''}
+      <details><summary><b>Read the transcript</b></summary><p class="ph small">Transcript appears here with the video.</p></details>
+      ${cta ? `<a class="btn gold" href="${cta[1]}" data-close style="justify-self:start">${esc(cta[0])}</a>` : ''}
+    </div>`;
+  $('#modal').classList.remove('small');
+  $('#modal').showModal();
+}
+
+function approachFlow() {
+  return `<ol class="flow">${APPROACH.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>`;
+}
+
+function journey() {
+  const label = { done: 'Done', next: 'Up next', planned: 'Planned' };
+  return `<ol class="journey">${JOURNEY.map(j => `<li><span class="dot ${j.status}" aria-hidden="true"></span>
+    <div><span class="pill ${j.status === 'done' ? 'p-live' : j.status === 'next' ? 'p-plan' : 'p-future'}">${label[j.status]}</span>
+    <h3>${j.title}</h3><p>${j.note}</p>${j.date ? `<p class="small muted"><span class="sample">${j.date}</span></p>` : ''}</div></li>`).join('')}</ol>`;
+}
+
+// Home: give right here, in a few taps. Same pieces as the donate page.
+// Before donations open (R1–R2) it becomes a "tell me when" box instead.
+function homeGive() {
+  if (!isOpen('donate')) return `
+    <section class="band alt"><div class="wrap"><div class="givebox">
+      <h2>Donations open soon</h2>
+      <p style="margin:0">We will start accepting gifts once HEART’s registration and bank account are in place. Leave your email in the footer and we’ll tell you first.</p>
+    </div></div></section>`;
+  return `
+    <section class="band alt"><div class="wrap"><div class="givebox">
+      <form class="gcol" id="give" novalidate>
+        <div class="row" style="justify-content:space-between"><h2>Give now</h2><span class="sample">Test mode</span></div>
+        ${freqHTML()}
+        ${amountHTML()}
+        <div class="field"><label for="d-email">Email <span class="muted" style="font-weight:400">(for your receipt)</span></label><input id="d-email" type="email" autocomplete="email"></div>
+        <p class="err" id="email-err" hidden></p>
+        ${payHTML()}
+        <p class="small" style="margin:0">Goes to: ${gift.type === 'zakat' ? 'Zakat fund' : GIFT_TYPES[gift.type][0] + ' · ' + FUNDS[gift.fund].name}. <a href="#donate">Change</a></p>
+      </form>
+      <div class="gcol side">
+        ${weeklyBox()}
+        ${zelleTellUs()}
+        <ul class="promise small">
+          <li>Zakat goes 100% to eligible people, in a separate fund.</li>
+          <li>We pay schools, clinics and suppliers directly.</li>
+          <li>You get an update showing where your gift went.</li>
+        </ul>
+        <a class="btn q" href="#needs">Or choose a need</a>
+      </div>
+    </div></div></section>`;
+}
+
+/* =====================================================================
+   PROGRAM PAGE (one template for every program)
+   ===================================================================== */
+function programPage(id) {
+  const p = PROGRAMS.find(x => x.id === id);
+  if (!p) return null;
+  const related = NEEDS.filter(n => (p.id === 'health' && n.type === 'medical') || (p.id === 'education' && n.type === 'education') || (p.id === 'family' && ['groceries', 'family', 'debt'].includes(n.type)) || (p.id === 'skills' && n.type === 'loan'));
+  const fund = { health: 'medical', family: 'needy', education: 'education', women: 'women' }[p.id] || 'general';
+  return `
+    <section class="band"><div class="wrap split">
+      <div>${icon(p.icon, p.color)}<p style="margin-top:12px">${statusPill(p.status)}</p><h1>${p.title}</h1><p style="font-size:19px">${p.line}</p>
+        <div class="card prog" style="--c:var(--c-${p.color})"><h3>Who we serve</h3><p style="margin:0">${p.who}</p></div></div>
+      <div class="illus">${scene(PROGRAM_SCENE[p.id], p.title)}</div>
+    </div></section>
+    <section class="band alt"><div class="wrap grid g2">
+      <div><h2>What your gift funds</h2><ul>${p.includes.map(i => `<li>${i}</li>`).join('')}</ul></div>
+      <div><h2>How we measure progress</h2><ul>${p.measures.map(i => `<li>${i}</li>`).join('')}</ul><div class="note">${p.cannot}</div></div>
+    </div></section>
+    <section class="band"><div class="wrap"><h2>How it works</h2>${approachFlow()}</div></section>
+    ${isOpen('needs') && related.length ? `<section class="band alt"><div class="wrap"><h2>Needs in this program</h2><div class="grid g3">${related.map(needCard).join('')}</div></div></section>` : ''}
+    <section class="band alt"><div class="wrap row">
+      ${isOpen('donate') ? `<a class="btn" href="#donate" data-fund="${fund}">Give to this program</a>` : ''}
+      <a class="btn q" href="#get-involved">Volunteer</a>
+      ${isOpen('help') ? '<a class="btn q" href="#help">Need this kind of help?</a>' : ''}
+    </div></section>`;
+}
+
+
+/* =====================================================================
+   NEED PROFILE (Watsi-style)
+   ===================================================================== */
+function needPage(id) {
+  const n = NEEDS.find(x => x.id === id);
+  if (!n) return null;
+  const full = n.raised >= n.goal;
+  return `
+    <section class="band"><div class="wrap split" style="align-items:start">
+      <div class="vid-col"><div class="pwrap">${videoBox(n.voice ? 'In ' + n.voice + ' words · 30 s (no child on camera)' : 'In ' + n.who.split(',')[0] + '’s own words · 30 s', true, NEED_SCENE[n.type], 'Real video goes here')}${shareIcon(n)}</div>
+        <p class="small" style="margin:12px 0 6px"><b>Share this need</b></p>
+        ${shareButtons(n)}
+        <details style="margin-top:10px"><summary><b>Read the transcript</b></summary><p class="ph">Transcript of the 30-second video.</p></details></div>
+      <div>
+        ${notYet('needs')}
+        <p class="small muted">${esc(NEED_TYPES[n.type])} · ${esc(n.where)} · <span class="sample">Sample need, not a real person</span></p>
+        <h1>${esc(n.title)}</h1>
+        <div class="card">
+          <div class="money"><span>Needed <b>${usd(n.goal)}</b></span><span>Received <b>${usd(n.raised)}</b></span><span>Remaining <b>${usd(Math.max(0, n.goal - n.raised))}</b></span></div>
+          ${progress(n)}
+          ${n.monthly ? `<p class="small" style="margin:0">${usd(n.monthly)} a month · ${Math.floor(n.raised / n.monthly)} of ${n.months} months funded</p>` : ''}
+          ${n.type === 'loan' ? `<p class="small" style="margin:0">Repaid so far: <b>${usd(n.repaid)}</b>. Repayments fund the next loan.</p>` : ''}
+          <p class="small muted" style="margin:0">${n.donors} donors${n.zakat ? ' · <span class="pill p-zakat">Zakat eligible</span>' : ''}</p>
+          ${full ? '<a class="btn" href="#needs">Fully funded. See who else needs help</a>'
+                 : `<div class="chips">${[25, 50, n.goal - n.raised].map(a => `<a class="chip" style="display:grid;place-items:center;text-decoration:none" href="#donate" data-need="${n.id}" data-amount="${a}">${usd(a)}</a>`).join('')}</div>
+                    <div class="row"><a class="btn" href="#donate" data-need="${n.id}" style="flex:1">Give to this need</a><button class="btn q" type="button" data-sheet="${n.id}" data-donated="0">${SHARE_SVG.share}&nbsp;Share</button></div>`}
+        </div>
+      </div>
+    </div></section>
+    <section class="band alt"><div class="wrap grid g2">
+      <div><h2>The story</h2>${n.story.map(s => `<p>${esc(s)}</p>`).join('')}</div>
+      <div>
+        <h2>Cost, verified</h2>
+        <table>${n.costs.map(([a, b]) => `<tr><td>${esc(a)}</td><td class="n">${a === 'Months' ? b : usd(b)}</td></tr>`).join('')}</table>
+        <p class="small">Verified with the ${esc(n.provider)}. Paid directly to them.</p>
+        <h3 style="margin-top:20px">Updates</h3>
+        <ul><li>✓ Need verified</li><li>${full ? '✓' : '○'} Fully funded</li><li>○ Support delivered</li><li>○ Follow-up video</li></ul>
+        <div class="note small">You give to HEART’s ${esc(FUNDS[NEED_FUND[n.type]].name)} fund to help with this need. If it is fully funded, extra gifts go to the next verified need in the same fund.</div>
+
+      </div>
+    </div></section>`;
+}
+
+
+/* =====================================================================
+   QUICK-GIVE BOX: $10 / $20 / $50 and "suggest a need for me"
+   ===================================================================== */
+function quickGive() {
+  return `
+    <div class="card" id="quick" style="max-width:640px">
+      <h2 style="margin:0">Give in seconds</h2>
+      <p class="small" style="margin:0">Every $10 goes to a real, verified need, and you’ll see where.</p>
+      <div class="chips" role="group" aria-label="Amount">${[10, 20, 50].map(a => `<button class="chip" type="button" data-q="${a}" aria-pressed="${a === 20}">${usd(a)}</button>`).join('')}</div>
+      <div id="qsuggest"></div>
+    </div>`;
+}
+
+// Up to 3 live needs this amount can help finish, smallest gap first (plan Appendix B).
+function suggest(amount) {
+  const list = NEEDS.filter(n => n.raised < n.goal).sort((a, b) => (a.goal - a.raised) - (b.goal - b.raised)).slice(0, 3);
+  const box = $('#qsuggest');
+  if (!box) return;
+  box.innerHTML = `<p class="small" style="margin:8px 0"><b>Your ${usd(amount)} can help finish:</b></p>
+    <div class="grid" style="gap:8px">${list.map(n => `<a class="opt" href="#donate" data-need="${n.id}" data-amount="${amount}" style="text-decoration:none;justify-content:space-between"><span>${esc(n.title)}</span><b style="white-space:nowrap">${usd(n.goal - n.raised)} left</b></a>`).join('')}
+    <a class="opt" href="#donate" data-amount="${amount}" style="text-decoration:none">Or: where it’s needed most</a></div>`;
+}
+
+
+/* =====================================================================
+   DONATE PAGE: gift type + purpose, Zakat rules, test mode
+   ===================================================================== */
+let gift = { amount: 25, freq: 'once', day: null, type: 'general', fund: 'general', need: null, fees: false, method: null,
+             split: false, lines: [] };   // lines: [{ opt: 'zakat', amount: 25 }] when the gift is split
+// freq: 'once' | 'weekly' | 'monthly'.  day: null, or 'thu' / 'fri' when chosen from the Thursday & Friday box.
+// method: null until the donor taps a way to pay; only then does that payment section open.
+let lastLines = [];                       // the parts of the last gift, for the thank-you page
+let lastGift = '';
+
+/* ---------------------------------------------------------------------
+   HOW OFTEN
+   A weekly gift starts today and repeats every 7 days, unless the donor
+   picks "Every Thursday" or "Every Friday" in the Thursday & Friday box.
+   One short line under the choice says exactly when the money is taken.
+   --------------------------------------------------------------------- */
+const FREQS = { once: 'One time', weekly: 'Weekly', monthly: 'Monthly' };
+const DAYS = { thu: 'Thursday', fri: 'Friday' };
+const PRESETS = { once: [25, 50, 100, 250], weekly: [5, 10, 25, 50], monthly: [10, 20, 50, 100] };
+
+// The next Thursday or Friday from today, as "Friday, Dec 11".
+function nextGiftDay() {
+  const d = new Date();
+  const target = gift.day === 'thu' ? 4 : 5;           // JavaScript counts Sunday as 0
+  d.setDate(d.getDate() + ((target - d.getDay() + 7) % 7 || 7));
+  return d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+}
+
+function freqHint() {
+  if (gift.freq === 'once') return 'A single gift, charged today.';
+  if (gift.freq === 'monthly') return 'Charged today, then on the same date each month. Cancel any time.';
+  if (!gift.day) return 'Charged today, then once a week. Cancel any time.';
+  return `Every ${DAYS[gift.day]}, starting ${nextGiftDay()}. Cancel any time.`;
+}
+const freqWord = () => ({ once: 'One time', weekly: gift.day ? `Every ${DAYS[gift.day]}` : 'Weekly', monthly: 'Monthly' })[gift.freq];
+
+
+/* ---------------------------------------------------------------------
+   SHARED GIVING PIECES
+   The home page "Give now" box and the donate page use the same pieces
+   and the same `gift` above, so they always behave the same way.
+   --------------------------------------------------------------------- */
+const freqHTML = () => `
+  <div class="chips sm" role="group" aria-label="How often">${Object.entries(FREQS).map(([k, t]) =>
+    `<button class="chip" type="button" data-freq="${k}" aria-pressed="${gift.freq === k}">${t}</button>`).join('')}</div>
+  <p class="hint">${freqHint()}</p>`;
+
+const amountHTML = () => `
+  <div class="chips" role="group" aria-label="Amount">${PRESETS[gift.freq].map(a =>
+    `<button class="chip" type="button" data-amt="${a}" aria-pressed="${gift.amount === a}">${usd(a)}</button>`).join('')}
+    <label class="other"><span class="sr-only">Other amount in US dollars</span>$<input id="amt" type="number" min="1" step="1" inputmode="numeric" placeholder="Other" value="${PRESETS[gift.freq].includes(gift.amount) ? '' : gift.amount || ''}"></label></div>
+  <p class="err" id="amt-err" hidden></p>`;
+
+// Ways to pay. Card and Apple/Google Pay are Stripe's secure form, shown right
+// here on the page (Stripe "embedded Checkout"); PayPal/Venmo are PayPal's own buttons.
+const METHODS = { card: 'Card', paypal: 'PayPal / Venmo', wallet: 'Apple Pay / Google Pay', zelle: 'Zelle or cheque' };
+
+const payLabel = () => `Donate ${usd(gift.amount || 0)}${{ once: '', weekly: ' a week', monthly: ' a month' }[gift.freq]}`;
+
+function payHTML() {
+  const chips = `<div class="chips sm" role="group" aria-label="Pay with">${Object.entries(METHODS).map(([k, t]) =>
+    `<button class="chip" type="button" data-method="${k}" aria-pressed="${gift.method === k}">${t}</button>`).join('')}</div>`;
+  const label = payLabel();
+
+  const panel = {
+    card: `
+      <div class="paybox">
+        <div class="lock"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v13h14V9zm-8 0V7a3 3 0 0 1 6 0v2z"/></svg>Secure card form by <b>Stripe</b></div>
+        <div class="field"><label>Card number</label><div class="fake">1234 1234 1234 1234</div></div>
+        <div class="two">
+          <div class="field"><label>Expiry</label><div class="fake">MM / YY</div></div>
+          <div class="field"><label>CVC</label><div class="fake">123</div></div>
+          <div class="field"><label>ZIP</label><div class="fake">ZIP</div></div>
+        </div>
+        <p class="small muted" style="margin:0">Preview only. On the live site card details go straight to Stripe, never to HEART.</p>
+      </div>
+      <button class="btn gold" type="submit" id="paybtn">${label}</button>`,
+    paypal: `
+      <button class="btn pp" type="submit">PayPal</button>
+      <button class="btn venmo" type="submit">Venmo</button>
+      <p class="hint">Opens PayPal’s secure window. You can also pay by card there.</p>`,
+    wallet: `
+      <button class="btn wallet" type="submit">Pay with Apple Pay / Google Pay</button>
+      <p class="hint">Shows on phones and browsers that support it. One tap, no card typing.</p>`,
+    zelle: `
+      <div class="paybox small">
+        <p style="margin:0"><b>Zelle:</b> <span class="sample">donate@heartuf.org</span><br>Name you’ll see: <b>H.E.A.R.T. United Foundation</b>. Only send to this exact name.</p>
+        <p style="margin:0"><b>Cheque:</b> payable to “H.E.A.R.T. United Foundation”, mailed to <span class="sample">address to confirm</span>.</p>
+        <p style="margin:0">Add a memo such as <i>Zakat-Education</i>, then tell us below so we can send your receipt.</p>
+      </div>`,
+  }[gift.method] || '<p class="hint">Tap a way to pay to continue.</p>';
+
+  return `${chips}<div class="grid" style="gap:10px">${panel}</div>
+    <div id="pay" hidden class="ok"><b>Preview: no payment was taken.</b> On the live site the payment is made now and the receipt arrives by email.
+      <div class="row" style="margin-top:8px"><a class="btn" href="#thank-you">See the thank-you page</a></div></div>`;
+}
+
+// "Tell us you sent a Zelle or cheque". Kept outside the donate form (a form can't sit inside a form).
+const zelleTellUs = () => gift.method !== 'zelle' ? '' : `
+  <div class="card"><h3 style="margin:0">Sent it? Tell us for your receipt</h3>
+    ${formHTML('offline', [['name', 'Your name'], ['email', 'Email', 'email'], ['amount', 'Amount (USD)', 'number'], ['how', 'Gift type and purpose', 'select', ['General · Where needed most', 'Sadaqah', 'Zakat', 'Education', 'Medical', 'Poor & needy families', 'Widows & orphans', 'Women’s skills']]], 'Send details')}
+  </div>`;
+
+
+/* ---------------------------------------------------------------------
+   SADAQAH ON THURSDAY & FRIDAY (home page and donate page)
+   Heading, one verse, two buttons. A button sets a weekly gift on that day,
+   then takes the donor straight to the giving form and highlights it.
+   To be reviewed by HEART's Zakat & Shariah Advisor before launch.
+   --------------------------------------------------------------------- */
+const weeklyBox = () => `
+  <div class="card weekly">
+    <h3 style="margin:0">Sadaqah every Thursday or Friday</h3>
+    <p class="ayah">“The example of those who spend their wealth in the way of Allah is like a seed of grain that grows seven ears; in each ear are a hundred grains.”</p>
+    <p class="small muted" style="margin:0">Quran, Surah Al-Baqarah 2:261</p>
+    <p class="small" style="margin:6px 0 0"><b>Set up a weekly gift on the day you choose:</b></p>
+    <div class="row">${Object.entries(DAYS).map(([k, d]) =>
+      `<button class="btn ${gift.freq === 'weekly' && gift.day === k ? '' : 'q'}" type="button" data-weekly="${k}" aria-pressed="${gift.freq === 'weekly' && gift.day === k}">Every ${d}</button>`).join('')}</div>
+    <p class="small muted" style="margin:0"><span class="sample">Wording to be reviewed by HEART’s Zakat & Shariah Advisor</span></p>
+  </div>`;
+
+function donatePage() {
+  const n = gift.need && NEEDS.find(x => x.id === gift.need);
+  const where = gift.type === 'zakat' ? 'Zakat fund' : n ? n.title : FUNDS[gift.fund].name;
+  const changed = gift.split || gift.type !== 'general' || gift.fund !== 'general';   // keep "Change" open if used
+  return `
+    <section class="band"><div class="wrap split" style="align-items:start">
+      <div class="grid" style="gap:16px">
+      <form id="give" novalidate>
+        ${notYet('donate')}
+        <h1 style="margin:0">Give to HEART</h1>
+        <p class="small muted" style="margin:0"><span class="sample">Preview</span> No payment can be taken until HEART’s registration and bank account are in place.</p>
+        ${n ? `<div class="ok">You’re giving to: <b>${esc(n.title)}</b> <button type="button" class="btn q" data-clear-need style="min-height:34px;padding:2px 10px;margin-left:6px">Remove</button></div>` : ''}
+
+        <fieldset><legend>How often?</legend>${freqHTML()}</fieldset>
+
+        ${gift.split && !n ? splitHTML() : `<fieldset><legend>Amount</legend>${amountHTML()}</fieldset>`}
+
+        <fieldset><legend>Where it goes</legend>
+          <p style="margin:0">${gift.split && !n ? 'Split between the funds above' : `${GIFT_TYPES[gift.type][0]} · ${esc(where)}`}</p>
+          <details id="where" ${changed ? 'open' : ''}><summary class="small"><b>Change</b> <span class="muted">(Zakat, Sadaqah, a fund, or split your gift)</span></summary>
+            <div class="grid" style="gap:14px;margin-top:10px">
+              <div><p class="small" style="margin:0 0 6px"><b>Type of gift</b></p>
+                <div class="chips sm">${Object.entries(GIFT_TYPES).map(([k, [t]]) => `<button class="chip" type="button" data-gtype="${k}" aria-pressed="${gift.type === k}">${t}</button>`).join('')}</div>
+                <p class="hint" style="margin-top:6px">${GIFT_TYPES[gift.type][1]}</p></div>
+              ${gift.split && !n ? '' : `<div id="purpose"><p class="small" style="margin:0 0 6px"><b>Fund</b></p>${purposeHTML(n)}</div>`}
+              ${n ? '' : `<div class="chips sm"><button class="chip" type="button" data-split="0" aria-pressed="${!gift.split}">One fund</button><button class="chip" type="button" data-split="1" aria-pressed="${gift.split}">Split between funds</button></div>`}
+            </div>
+          </details>
+          <p class="err" id="type-err" hidden></p>
+        </fieldset>
+
+        <fieldset><legend>Your details <span class="muted" style="font-weight:400;font-size:15px">(for your receipt)</span></legend>
+          <div class="grid g2" style="gap:12px">
+            <div class="field"><label for="d-first">First name</label><input id="d-first" type="text" autocomplete="given-name"></div>
+            <div class="field"><label for="d-last">Last name</label><input id="d-last" type="text" autocomplete="family-name"></div>
+          </div>
+          <div class="field"><label for="d-email">Email</label><input id="d-email" type="email" autocomplete="email"></div>
+          <p class="err" id="email-err" hidden></p>
+        </fieldset>
+
+        <div class="step grid" style="gap:10px">
+          ${gift.method === 'zelle' ? '' : `<label class="opt"><input type="checkbox" id="fees" ${gift.fees ? 'checked' : ''}><span>Add <b id="feeamt"></b> to cover card fees. <span class="muted">(optional)</span></span></label>`}
+          <details id="more"><summary><b>More options</b> <span class="muted">(optional)</span></summary>
+            <div class="grid" style="gap:8px;margin-top:8px">
+              <label class="opt"><input type="checkbox" id="optin"><span>Email me updates about HEART’s work (separate from your receipt).</span></label>
+              <label class="opt"><input type="checkbox" id="tribute"><span>Give in honor or in memory of someone.</span></label>
+              <label class="opt"><input type="checkbox" id="private"><span>Keep my name private in any public list of donors.</span></label>
+              <div class="field"><label for="d-addr">Mailing address <span class="muted" style="font-weight:400">(for year-end statements)</span></label><input id="d-addr" type="text" autocomplete="street-address"></div>
+            </div>
+          </details>
+          <p class="small" style="margin:0"><b>Your gift:</b> <span id="summary"></span></p>
+        </div>
+
+        <fieldset><legend>Pay with</legend>${payHTML()}</fieldset>
+        <p class="small muted" style="margin:0">HEART is not yet recognized by the IRS as a 501(c)(3), so gifts are not currently tax-deductible. <a href="#legal">Legal disclosures</a></p>
+      </form>
+      ${zelleTellUs()}
+      </div>
+
+      <aside class="grid" style="gap:16px">
+        ${weeklyBox()}
+        <div class="card"><h3 style="margin:0">Questions</h3>
+          <details><summary><b>Is my gift tax-deductible?</b></summary><p class="small">Not yet. HEART will apply to the IRS for 501(c)(3) status and will tell every donor when that changes.</p></details>
+          <details><summary><b>Will I get a receipt?</b></summary><p class="small">Yes, by email for every gift, plus a year-end summary.</p></details>
+          <details><summary><b>Can I stop a weekly or monthly gift?</b></summary><p class="small">Any time, from the link in your receipt or by <a href="#contact">contacting us</a>.</p></details>
+        </div>
+      </aside>
+    </div></section>`;
+}
+
+// Purpose choices. If Zakat is chosen, they are replaced by the one Zakat purpose.
+function purposeHTML(n) {
+  if (gift.type === 'zakat') {
+    return `<div class="ok small">Your Zakat goes only to eligible widows, orphans and the very poor, kept in a separate Zakat fund, 100% to them.</div>`;
+  }
+  if (n) return `<div class="ok small">Fund: <b>${esc(FUNDS[NEED_FUND[n.type]].name)}</b> (set by the need you chose)</div>`;
+  return `<div class="chips sm">${Object.entries(FUNDS).map(([k, f]) =>
+    `<button class="chip" type="button" data-fundpick="${k}" aria-pressed="${gift.fund === k}">${f.name}</button>`).join('')}</div>
+    <p class="hint">${FUNDS[gift.fund].rule}</p>`;
+}
+
+const GIFT_TYPES = {
+  general: ['General', 'A regular charitable gift.'],
+  sadaqah: ['Sadaqah', 'Voluntary charity for anyone in genuine need.'],
+  zakat:   ['Zakat', '100% to eligible widows, orphans and the very poor. Nothing for admin.'],
+};
+
+/* ---------------------------------------------------------------------
+   SPLIT A GIFT
+   One payment, divided between several funds. Each part is saved as its
+   own "gift line" (type + fund + amount), and the receipt lists every line.
+   --------------------------------------------------------------------- */
+const SPLIT_OPTIONS = {
+  general:   { label: 'General · Where it’s needed most', type: 'general', fund: 'general' },
+  sadaqah:   { label: 'Sadaqah · Anyone in genuine need',  type: 'sadaqah', fund: 'general' },
+  zakat:     { label: 'Zakat · Separate Zakat fund',       type: 'zakat',   fund: 'zakat' },
+  education: { label: 'Education',                         type: 'general', fund: 'education' },
+  medical:   { label: 'Medical',                           type: 'general', fund: 'medical' },
+  needy:     { label: 'Poor & needy families',             type: 'general', fund: 'needy' },
+  orphans:   { label: 'Widows & orphans',                  type: 'general', fund: 'orphans' },
+  women:     { label: 'Women’s skills & livelihoods',      type: 'general', fund: 'women' },
+};
+const MAX_LINES = 6;
+
+// Divide an amount evenly between some choices; any leftover dollars go to the first line.
+function evenLines(total, keys) {
+  const each = Math.floor(total / keys.length);
+  return keys.map((k, i) => ({ opt: k, amount: each + (i === 0 ? total - each * keys.length : 0) }));
+}
+
+function splitHTML() {
+  return `
+    <fieldset id="splitbox"><legend>Split your gift</legend>
+      <p class="small" style="margin:0">One payment and one receipt. Each part goes to its own fund.</p>
+      ${gift.lines.map((l, i) => `
+        <div class="splitrow">
+          <label class="sr-only" for="line-${i}">Fund for part ${i + 1}</label>
+          <select id="line-${i}" data-line="${i}">${Object.entries(SPLIT_OPTIONS).map(([k, o]) => `<option value="${k}" ${l.opt === k ? 'selected' : ''}>${o.label}</option>`).join('')}</select>
+          <span class="dollar"><label class="sr-only" for="lamt-${i}">Amount for part ${i + 1}</label>$<input id="lamt-${i}" type="number" min="1" step="1" inputmode="numeric" data-lamt="${i}" value="${l.amount}"></span>
+          <button type="button" class="rm" data-rmline="${i}" aria-label="Remove part ${i + 1}" ${gift.lines.length < 3 ? 'disabled' : ''}>×</button>
+        </div>`).join('')}
+      <div class="row">
+        <button type="button" class="btn q" data-addline ${gift.lines.length >= MAX_LINES ? 'disabled' : ''}>+ Add a fund</button>
+        <button type="button" class="btn q" data-even>Split evenly</button>
+      </div>
+      <p class="small" id="splitstat" style="margin:0"></p>
+      <p class="small muted" style="margin:0">Card fees are never taken from Zakat.</p>
+    </fieldset>`;
+}
+
+// Card fee estimate (standard card pricing, shown as "about").
+const feeFor = a => Math.round((a * 0.029 + 0.3) * 100) / 100;
+
+// Re-calculate the summary line and check the Zakat rule.
+function updateGift() {
+  const form = $('#give');
+  if (!form) return;
+  const show = (id, fn) => { const el = document.getElementById(id); if (el) fn(el); };   // some parts are only on the donate page
+  const n = gift.need && NEEDS.find(x => x.id === gift.need);
+  const splitting = gift.split && !n;
+  if (splitting) gift.amount = gift.lines.reduce((sum, l) => sum + (l.amount || 0), 0);   // total = sum of the parts
+  const fee = feeFor(gift.amount || 0);
+  const addFee = gift.fees && gift.method !== 'zelle';
+  show('feeamt', el => { el.textContent = '$' + fee.toFixed(2); });
+  show('paybtn', el => { el.textContent = payLabel(); });
+
+  const zakatBlocked = gift.type === 'zakat' && n && !n.zakat;
+  show('type-err', el => { el.hidden = !zakatBlocked; el.textContent = zakatBlocked ? 'This need isn’t Zakat-eligible. Choose Sadaqah or General, or pick a Zakat-eligible need.' : ''; });
+
+  const total = (gift.amount || 0) + (addFee ? fee : 0);
+  const freq = freqWord();
+
+  // Split gift: every part needs at least $1.
+  const badLine = splitting && gift.lines.some(l => !(l.amount >= 1));
+  if (splitting) {
+    show('splitstat', el => { el.innerHTML = badLine ? '<span class="err">Each part needs at least $1.</span>' : `Total: <b>${usd(gift.amount)}</b> in ${gift.lines.length} parts`; });
+    lastLines = gift.lines.map(l => [SPLIT_OPTIONS[l.opt].label, l.amount]);
+    lastGift = `$${total.toFixed(2)} · ${freq} · split into ${gift.lines.length} parts`;
+  } else {
+    const purpose = gift.type === 'zakat' ? 'Zakat fund' : n ? n.title : FUNDS[gift.fund].name;
+    const type = GIFT_TYPES[gift.type][0];
+    lastLines = [[`${type} · ${purpose}`, gift.amount]];
+    lastGift = `$${total.toFixed(2)} · ${freq} · ${type} · ${purpose}`;
+  }
+  if (addFee) lastLines.push(['Card fee cover (optional)', fee]);
+  show('summary', el => { el.innerHTML = esc(lastGift) + (splitting ? `<br>${lastLines.map(([a, b]) => `${esc(a)}: <b>${usd(b)}</b>`).join('<br>')}` : ''); });
+  form.querySelectorAll('button[type=submit]').forEach(btn => { btn.disabled = zakatBlocked || badLine; });
+}
+
+
+/* =====================================================================
+   STAFF PORTAL (mockup with sample data). In the real build this is a
+   separate private app at admin.heartuf.org behind Cloudflare Access.
+   ===================================================================== */
+let staffTab = 'overview';
+
+function staffPage() {
+  const tabs = { overview: 'Overview', needs: 'Needs', add: 'Add a need', donations: 'Donations', bank: 'Zelle & cheques', templates: 'Templates' };
+  return `
+    <section class="band"><div class="wrap">
+      <div class="note"><b>Staff portal mockup, sample data.</b> The real portal is private, invite-only, with MFA and an audit log. It is never linked from the public site.</div>
+      <h1>Staff portal</h1>
+      <div class="tabs" role="tablist">${Object.entries(tabs).map(([k, v]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${staffTab === k}">${v}</button>`).join('')}</div>
+      <div id="tabbody">${STAFF[staffTab]()}</div>
+    </div></section>`;
+}
+
+const STAFF = {
+  overview: () => `
+    <div class="grid g4">
+      ${[['Gifts this month', '$4,820'], ['Zakat fund', '$1,960'], ['Live needs', '6'], ['To reconcile', '3 Zelle']].map(([a, b]) => `<div class="card"><span class="small muted">${a}</span><b style="font-size:28px;color:var(--navy)">${b}</b></div>`).join('')}
+    </div>
+    <p class="small muted" style="margin-top:12px"><span class="sample">Sample figures</span></p>`,
+
+  needs: () => `<div class="scroll"><table>
+    <tr><th>Need</th><th>Type</th><th>Status</th><th class="n">Raised</th></tr>
+    ${NEEDS.map(n => `<tr><td>${esc(n.title)}</td><td>${esc(NEED_TYPES[n.type])}</td><td>${n.raised >= n.goal ? 'Funded' : 'Live'}</td><td class="n">${usd(n.raised)} / ${usd(n.goal)}</td></tr>`).join('')}
+    </table></div>`,
+
+  add: () => `
+    <form data-form="addneed" novalidate>
+      <div class="field"><label for="an-type">Type</label><select id="an-type" name="type">${Object.values(NEED_TYPES).map(t => `<option>${t}</option>`).join('')}</select></div>
+      <div class="field"><label for="an-title">Title</label><input id="an-title" name="title" type="text" required></div>
+      <div class="field"><label for="an-who">Display name (first name or alias) and age</label><input id="an-who" name="who" type="text" required></div>
+      <div class="field"><label for="an-goal">Goal (USD)</label><input id="an-goal" name="goal" type="number" min="1" required></div>
+      <div class="field"><label for="an-story">Short story</label><textarea id="an-story" name="story" required></textarea></div>
+      <div class="field"><label for="an-quote">Provider quote or statement (private)</label><input id="an-quote" name="quote" type="file" required></div>
+      <div class="field"><label for="an-consent">Signed consent (private)</label><input id="an-consent" name="consentfile" type="file" required></div>
+      <div class="field"><label for="an-video">30-second video and poster (public)</label><input id="an-video" name="video" type="file"></div>
+      <label class="opt"><input type="checkbox" name="zakat"> Zakat eligible (per policy criteria)</label>
+      <label class="opt"><input type="checkbox" name="consent" required> I confirm the need is verified and consent is signed.</label>
+      <button class="btn" type="submit">Save as draft for approval</button>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>`,
+
+  donations: () => `<div class="scroll"><table>
+    <tr><th>Date</th><th>Donor</th><th>Channel</th><th>Type · purpose</th><th class="n">Amount</th></tr>
+    ${[['Dec 4', 'Sample donor E', 'Stripe', 'Split: General $25 · Sadaqah $25 · Zakat $25 · Education $25', 100], ['Dec 3', 'Sample donor A', 'Stripe', 'Zakat · Zakat fund', 100], ['Dec 3', 'Sample donor B', 'PayPal', 'Sadaqah · Groceries need', 50], ['Dec 2', 'Sample donor C', 'Zelle', 'General · Where needed most', 200], ['Dec 1', 'Sample donor D', 'Cheque', 'General · Education', 150]]
+      .map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="n">${usd(r[4])}</td></tr>`).join('')}
+    </table></div>`,
+
+  bank: () => `
+    <p>Upload the bank statement CSV. Incoming Zelle lines are matched to donor notices. A second person approves the batch.</p>
+    <div class="scroll"><table>
+      <tr><th>Bank line</th><th class="n">Amount</th><th>Suggested match</th><th>Action</th></tr>
+      ${[['Zelle from S. KHAN · memo Zakat-Education', 100, 'Notice from S. Khan, Zakat'], ['Zelle from M. ALI', 50, 'No notice: create gift'], ['Mobile deposit · 2 cheques', 300, 'Deposit batch #12']]
+        .map(r => `<tr><td>${r[0]}</td><td class="n">${usd(r[1])}</td><td>${r[2]}</td><td><button class="btn q" type="button" data-confirm style="min-height:36px;padding:4px 12px">Confirm</button></td></tr>`).join('')}
+    </table></div>
+    <p class="small muted" style="margin-top:10px">Each bank line is stored with its reference, so it can never be imported twice.</p>`,
+
+  templates: () => `
+    <div class="grid g2">
+      <div class="card"><h3>Templates</h3><ul>${['Donation receipt', 'Zakat receipt', 'Year-end statement', 'Major donor thank-you', 'Sponsorship acknowledgement', 'International grant letter', 'Partner utilisation request'].map(t => `<li>${t}</li>`).join('')}</ul></div>
+      <div class="card"><h3>Preview: donation receipt</h3>
+        <p class="small">Dear {donor_name},<br><br>Thank you for your gift of {total} on {date} (receipt {receipt_no}). It was divided as you asked:<br>{for each part: fund name · amount}<br><br>Zakat is held in HEART’s separate Zakat fund and goes 100% to eligible people. No goods or services were provided in exchange for this gift.<br><br>H.E.A.R.T. United Foundation</p>
+        <span class="pill p-live" style="align-self:flex-start">Approved · v1</span></div>
+    </div>`,
+};
+
+
+/* =====================================================================
+   ROUTER: shows one page from the hash (#home, #needs, #need-n1 ...)
+   ===================================================================== */
+function render() {
+  const name = (location.hash || '#home').slice(1);
+  let html = null;
+  let key = name;
+
+  if (name.startsWith('program-')) { html = programPage(name.slice(8)); key = 'our-work'; }
+  else if (name.startsWith('need-')) { html = needPage(name.slice(5)); key = 'needs'; }
+  else if (VIEWS[name]) html = VIEWS[name]();
+
+  // Hidden in this release (mockup shows a short note instead of the page).
+  if (html && key !== 'staff' && PAGES[key] && PAGES[key].rel > release) {
+    html = `<section class="band"><div class="wrap"><h1>Not public in R${release}</h1><p>This page goes public in R${PAGES[key].rel}. On the real site it would simply not exist yet (404).</p><a class="btn" href="#home">Home</a></div></section>`;
+  }
+  if (!html) html = `<section class="band"><div class="wrap"><h1>We couldn’t find that page</h1><div class="row"><a class="btn" href="#home">Home</a><a class="btn q" href="#our-work">Our work</a><a class="btn q" href="#contact">Contact</a></div></div></section>`;
+
+  $('#main').innerHTML = html;
+  document.title = (PAGES[key] ? PAGES[key].title + ' · ' : '') + 'HEART mockup';
+  drawChrome(key);
+  if ($('#quick')) suggest(20);
+  if ($('#give')) updateGift();
+  window.scrollTo(0, 0);
+  $('#main').focus({ preventScroll: true });
+}
+
+// Menu, header buttons and footer links follow the chosen release.
+function drawChrome(active) {
+  const menu = Object.entries(PAGES).filter(([k, p]) => p.menu && isOpen(k)).sort((a, b) => a[1].menu - b[1].menu);
+  $('#navlist').innerHTML = menu.map(([k, p]) => `<li><a href="#${k}" ${k === active ? 'aria-current="page"' : ''}>${p.title}</a></li>`).join('');
+  $('#donate-btn').hidden = !isOpen('donate');
+  $('#help-link').hidden = !isOpen('help');
+    $('#navlist').innerHTML += '<li class="navvol"><a href="#volunteer">Join HEART</a></li>';
+  const foot = ['contact', 'trust', 'legal', 'safeguarding', 'privacy', 'terms', 'donation-terms', 'accessibility'].filter(isOpen);
+  $('#footlinks').innerHTML = foot.map(k => `<li><a href="#${k}">${PAGES[k].title}</a></li>`).join('');
+}
+
+
+/* =====================================================================
+   EVENTS
+   ===================================================================== */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, a');
+  if (!t) return;
+
+  // Social links: placeholders until HEART's own accounts exist.
+  if (t.dataset.soon) { e.preventDefault(); toast(t.dataset.msg || `${t.dataset.soon} link goes here once HEART’s account is set up.`); return; }
+
+  // Links that pre-fill the donate page (need, amount, fund)
+  if (t.matches('a[href="#donate"]')) {
+    if (t.dataset.need) { gift.need = t.dataset.need; gift.type = gift.type === 'zakat' && !NEEDS.find(n => n.id === t.dataset.need).zakat ? 'general' : gift.type; }
+    if (t.dataset.amount) gift.amount = Number(t.dataset.amount);
+    if (t.dataset.fund) { gift.fund = t.dataset.fund; gift.need = null; }
+    if (location.hash === '#donate') render();
+  }
+
+  if (t.matches('.menu')) { const open = $('#nav').classList.toggle('open'); t.setAttribute('aria-expanded', open); }
+  if (t.closest('#nav a')) $('#nav').classList.remove('open');
+
+  // Needs filter
+  if (t.dataset.filter) {
+    document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', b === t));
+    const list = t.dataset.filter === 'all' ? NEEDS : NEEDS.filter(n => n.type === t.dataset.filter);
+    $('#needgrid').innerHTML = list.length ? list.map(needCard).join('') : '<p>No needs of this type right now.</p>';
+  }
+
+  // Quick-give amount
+  if (t.dataset.q) { document.querySelectorAll('[data-q]').forEach(b => b.setAttribute('aria-pressed', b === t)); suggest(Number(t.dataset.q)); }
+
+  // Giving controls (home page and donate page)
+  if (t.dataset.freq) { gift.freq = t.dataset.freq; gift.day = null; gift.amount = PRESETS[gift.freq][1]; refresh(); }
+  if (t.dataset.weekly) {   // "Give every week" box: weekly gift on Thursday or Friday
+    gift.freq = 'weekly'; gift.day = t.dataset.weekly; gift.amount = PRESETS.weekly[1]; refresh();
+    const form = $('#give');
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    form.classList.remove('flash'); void form.offsetWidth; form.classList.add('flash');   // restart the highlight
+    toast(`Weekly gift set: every ${DAYS[gift.day]}. Now pick an amount and a way to pay.`);
+  }
+  if (t.dataset.amt) { gift.amount = Number(t.dataset.amt); refresh(); }
+  if (t.dataset.method) { gift.method = gift.method === t.dataset.method ? null : t.dataset.method; refresh(); }   // tap again to close
+  if (t.dataset.gtype) { gift.type = t.dataset.gtype; refresh(); }
+  if (t.dataset.fundpick) { gift.fund = t.dataset.fundpick; refresh(); }
+
+  // Split gift controls
+  if (t.dataset.split) {
+    gift.split = t.dataset.split === '1';
+    if (gift.split && !gift.lines.length) gift.lines = evenLines(Math.max(4, gift.amount), ['general', 'sadaqah', 'zakat', 'education']);
+    refresh();
+  }
+  if (t.matches('[data-addline]')) { const used = gift.lines.map(l => l.opt); gift.lines.push({ opt: Object.keys(SPLIT_OPTIONS).find(k => !used.includes(k)) || 'general', amount: 10 }); refresh(); }
+  if (t.dataset.rmline) { gift.lines.splice(Number(t.dataset.rmline), 1); refresh(); }
+  if (t.matches('[data-even]')) { gift.lines = evenLines(Math.max(gift.lines.length, gift.amount), gift.lines.map(l => l.opt)); refresh(); }
+  if (t.matches('[data-clear-need]')) { gift.need = null; refresh(); }
+
+  // Share a need: phone share sheet, Instagram story image, copy link.
+  if (t.dataset.native) {
+    const n = NEEDS.find(x => x.id === t.dataset.native);
+    const data = { title: n.title, text: shareText(n, t.dataset.donated === '1'), url: needUrl(n, 'native') };
+    if (navigator.share) navigator.share(data).catch(() => {});
+    else toast('On phones this opens the share menu: WhatsApp, Instagram, Messages and more.');
+  }
+  if (t.dataset.sheet) openSheet(NEEDS.find(x => x.id === t.dataset.sheet), t.dataset.donated === '1');
+  if (t.dataset.igstory) openStory(NEEDS.find(x => x.id === t.dataset.igstory), t.dataset.donated === '1');
+  if (t.dataset.copylink) {
+    try { navigator.clipboard.writeText(t.dataset.copylink).then(() => { t.textContent = 'Link copied'; }, () => toast(t.dataset.copylink)); }
+    catch { toast(t.dataset.copylink); }
+  }
+
+  // Videos, stories and gallery images open in the pop-up.
+  if (t.dataset.story) { const st = STORIES.find(x => x.id === t.dataset.story); openModal({ title: st.title, kind: st.kind, sceneKey: st.scene, text: st.text, cta: st.cta }); }
+  if (t.dataset.video) openModal({ title: t.dataset.video, kind: t.dataset.kind, sceneKey: t.dataset.scene });
+  if (t.dataset.photo) openModal({ title: t.dataset.photo, kind: 'Illustration', sceneKey: t.dataset.scene, text: 'Consented photos of HEART’s work will appear here.' });
+  if (t.dataset.close !== undefined) $('#modal').close();
+
+  // Copy link
+  if (t.matches('[data-copy]')) {
+    try { navigator.clipboard.writeText('https://heartuf.org').then(() => { t.textContent = 'Copied'; }, () => { t.textContent = 'Copy failed'; }); }
+    catch { t.textContent = 'Copy failed'; }
+  }
+
+  // Staff portal tabs and bank matching
+  if (t.dataset.tab) { staffTab = t.dataset.tab; render(); }
+  if (t.matches('[data-confirm]')) { t.textContent = 'Confirmed · awaiting 2nd approval'; t.disabled = true; }
+});
+
+// Re-draw the page after a giving choice, keeping the scroll position,
+// anything already typed, and any "More options" box that was open.
+function refresh() {
+  const y = window.scrollY;
+  const typed = [...document.querySelectorAll('#main input[id]:not(#amt):not([data-lamt])')].map(f => [f.id, f.type === 'checkbox' ? f.checked : f.value]);
+  const open = [...document.querySelectorAll('#main details[id][open]')].map(d => d.id);
+  render();
+  typed.forEach(([id, v]) => { const f = document.getElementById(id); if (f && id !== 'fees') f[f.type === 'checkbox' ? 'checked' : 'value'] = v; });
+  open.forEach(id => { const d = document.getElementById(id); if (d) d.open = true; });
+  window.scrollTo(0, y);
+}
+
+// Short message at the bottom of the screen (no pop-up dialogs).
+let toastTimer;
+function toast(msg) {
+  const el = $('#toast');
+  ($('#modal').open ? $('#modal') : document.body).appendChild(el);   // stay visible above an open pop-up
+  el.textContent = msg; el.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 3200);
+}
+
+// Donate page inputs
+document.addEventListener('input', e => {
+  if (e.target.id === 'amt') {
+    const v = Number(e.target.value);
+    const err = $('#amt-err');
+    err.hidden = v >= 1 || e.target.value === '';
+    err.textContent = err.hidden ? '' : 'Enter at least $1, using numbers only.';
+    gift.amount = v >= 1 ? Math.round(v) : 0;
+    document.querySelectorAll('[data-amt]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.amt) === gift.amount));
+    updateGift();
+  }
+  if (e.target.dataset.lamt) { gift.lines[Number(e.target.dataset.lamt)].amount = Math.round(Number(e.target.value)) || 0; updateGift(); }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.line) { gift.lines[Number(t.dataset.line)].opt = t.value; updateGift(); }
+  if (t.id === 'fees') { gift.fees = t.checked; updateGift(); }
+});
+
+// All forms: check required fields, then show a demo message. Nothing is sent.
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const form = e.target;
+
+  // Donate form. Real build: send the gift to the payments worker (backend/worker.js):
+  //   POST /api/checkout  { email, frequency, day, fee_cents, need_id, lines: [{ type, fund, cents }] }
+  //   frequency is 'once', 'weekly' or 'monthly'; day ('thu' or 'fri') is for weekly gifts.
+  // A one-fund gift is simply one line; a split gift is several. The worker answers with a
+  // client_secret, and Stripe's secure card form is shown right here on the page:
+  //   stripe.createEmbeddedCheckoutPage({ fetchClientSecret }).then(c => c.mount('#card-box'))
+  // PayPal / Venmo use PayPal's own buttons. Every gift is confirmed only by the provider's webhook.
+  if (form.id === 'give') {
+    const email = $('#d-email');
+    const needEmail = gift.method !== 'paypal';                  // PayPal gives us the email itself
+    const badEmail = needEmail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim());
+    $('#email-err').hidden = !badEmail;
+    $('#email-err').textContent = badEmail ? 'Please enter your email, so we can send your receipt.' : '';
+    if (!(gift.amount >= 1)) { $('#amt') ? $('#amt').focus() : null; return; }
+    if (badEmail) { email.focus(); return; }
+    $('#pay').hidden = false; $('#pay').scrollIntoView({ block: 'nearest' });
+    return;
+  }
+
+  const missing = [...form.querySelectorAll('[required]')].filter(f => f.type === 'checkbox' ? !f.checked : !f.value.trim());
+  form.querySelectorAll('[aria-invalid]').forEach(f => f.removeAttribute('aria-invalid'));
+  missing.forEach(f => f.setAttribute('aria-invalid', 'true'));
+  const status = form.querySelector('.status');
+  if (missing.length) {
+    status.textContent = `Not sent. Please complete ${missing.length === 1 ? 'the highlighted field' : missing.length + ' highlighted fields'}.`;
+    missing[0].focus();
+    return;
+  }
+  status.textContent = form.dataset.form === 'addneed'
+    ? 'Saved as draft (demo). A second staff member must approve before it goes live.'
+    : form.dataset.form === 'volunteer'
+    ? 'Thank you. Someone from HEART will call you soon. (Preview: nothing was sent.)'
+    : 'Demo mode: your details look right, but nothing was sent from this mockup.';
+});
+
+// Clicking the dark area outside the pop-up closes it.
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') e.target.close(); });
+
+// Release switch (mockup only)
+$('#rel').addEventListener('change', e => { release = Number(e.target.value); render(); });
+
+window.addEventListener('hashchange', render);
+render();
+}
+</script>
+</body>
+</html>
